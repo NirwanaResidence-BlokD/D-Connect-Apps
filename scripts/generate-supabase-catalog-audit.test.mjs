@@ -99,7 +99,7 @@ describe('Supabase catalog audit generator', () => {
     const catalog = buildMigrationCatalog(loadMigrationFiles())
     const sql = generateCatalogAuditSql(catalog)
 
-    expect(catalog.migrationFiles.at(-1)).toBe('20260906000200_final_vision_content.sql')
+    expect(catalog.migrationFiles.at(-1)).toBe('20260906000300_public_dues_totals.sql')
     expect(catalog.tables.has('public.profiles')).toBe(true)
     expect(catalog.tables.get('public.system_settings').columns.has('default_qris_media_id')).toBe(true)
     expect(catalog.views.has('public.public_system_settings')).toBe(true)

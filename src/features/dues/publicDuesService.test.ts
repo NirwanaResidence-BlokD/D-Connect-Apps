@@ -17,16 +17,16 @@ function clientReturning(data: unknown[] | null, error: { code?: string; message
 describe('public dues service', () => {
   it('requests only public-safe fields and sorts house numbers naturally', async () => {
     const { client, from, select } = clientReturning([
-      { house_number: 'D10', period: '2026-09-01', waste_eligible: true, cash_paid: false, waste_paid: true },
-      { house_number: 'D2', period: '2026-09-01', waste_eligible: false, cash_paid: true, waste_paid: false },
+      { house_number: 'D10', period: '2026-09-01', waste_eligible: true, cash_paid: false, waste_paid: true, cash_total: 30000, waste_total: 25000 },
+      { house_number: 'D2', period: '2026-09-01', waste_eligible: false, cash_paid: true, waste_paid: false, cash_total: 30000, waste_total: 25000 },
     ])
 
     await expect(createPublicDuesService(client).list()).resolves.toEqual([
-      { houseNumber: 'D2', period: '2026-09-01', wasteEligible: false, cashPaid: true, wastePaid: false },
-      { houseNumber: 'D10', period: '2026-09-01', wasteEligible: true, cashPaid: false, wastePaid: true },
+      { houseNumber: 'D2', period: '2026-09-01', wasteEligible: false, cashPaid: true, wastePaid: false, cashTotal: 30000, wasteTotal: 25000 },
+      { houseNumber: 'D10', period: '2026-09-01', wasteEligible: true, cashPaid: false, wastePaid: true, cashTotal: 30000, wasteTotal: 25000 },
     ])
     expect(from).toHaveBeenCalledWith('public_dues_status')
-    expect(select).toHaveBeenCalledWith('house_number,period,waste_eligible,cash_paid,waste_paid')
+    expect(select).toHaveBeenCalledWith('house_number,period,waste_eligible,cash_paid,waste_paid,cash_total,waste_total')
   })
 
   it('returns a safe public error when Supabase is unavailable', async () => {

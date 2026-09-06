@@ -6,7 +6,7 @@ import { PublicPageHero } from '../../components/public/PublicPageHero'
 import { usePageMeta } from '../../components/public/pageMeta'
 import { usePublicDues } from '../../features/dues/usePublicDues'
 import { formatPeriod } from '../../features/dues/duesDomain'
-import { formatWibDateTime } from '../../lib/utils'
+import { formatRupiah, formatWibDateTime } from '../../lib/utils'
 
 function currentWibPeriod() {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -43,6 +43,8 @@ export function DataWargaPage() {
   const cashPaid = visibleRows.filter((row) => row.cashPaid).length
   const wastePaid = visibleRows.filter((row) => row.wastePaid).length
   const wasteEligible = visibleRows.filter((row) => row.wasteEligible).length
+  const cashTotal = visibleRows[0]?.cashTotal ?? 0
+  const wasteTotal = visibleRows[0]?.wasteTotal ?? 0
 
   usePageMeta({
     title: 'Data Warga | D-Connect',
@@ -90,6 +92,7 @@ export function DataWargaPage() {
                   <table className="public-dues-table">
                     <thead><tr><th>Nomor rumah</th><th>Kas Bulanan</th><th>Iuran Sampah</th></tr></thead>
                     <tbody>{visibleRows.length ? visibleRows.map((row) => <tr key={row.houseNumber}><th scope="row">{row.houseNumber}</th><td><PaymentStatus paid={row.cashPaid} /></td><td><PaymentStatus notApplicable={!row.wasteEligible} paid={row.wastePaid} /></td></tr>) : <tr><td colSpan={3} className="public-dues-table-empty">Belum ada data untuk bulan ini.</td></tr>}</tbody>
+                    <tfoot><tr className="public-dues-table-total"><th scope="row">Total pembayaran</th><td><strong>{formatRupiah(cashTotal)}</strong><small>{cashPaid} rumah sudah bayar kas</small></td><td><strong>{formatRupiah(wasteTotal)}</strong><small>{wastePaid} rumah sudah bayar sampah dari {wasteEligible} rumah yang ikut iuran</small></td></tr></tfoot>
                   </table>
                 </div>
                 <footer className="public-dues-table-footer"><span><ShieldCheck size={15} /> Nama warga tidak ditampilkan.</span>{loadedAt ? <small>Terakhir diperbarui {formatWibDateTime(loadedAt)}</small> : null}</footer>

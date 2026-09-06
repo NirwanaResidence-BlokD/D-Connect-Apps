@@ -85,7 +85,8 @@ describe('TrashPage', () => {
     fireEvent.change(within(dialog).getByLabelText(/Ketik HAPUS PERMANEN/), { target: { value: 'HAPUS PERMANEN' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Ya, hapus permanen' }))
 
-    expect(await screen.findByText('Storage cleanup gagal.')).toBeInTheDocument()
+    const visibleError = await within(screen.getByRole('alertdialog', { name: 'Hapus permanen data ini?' })).findByRole('alert')
+    expect(visibleError).toHaveTextContent('Storage cleanup gagal.')
     expect(screen.getByRole('alertdialog', { name: 'Hapus permanen data ini?' })).toBeInTheDocument()
   })
 })

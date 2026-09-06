@@ -1372,7 +1372,7 @@ button.residents-history {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1120px) {
   .residents-metrics {
     grid-template-columns: 1fr;
   }

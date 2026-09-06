@@ -65,7 +65,7 @@ function RestoreDialog({ item, restoring, onClose, onConfirm }: { item: TrashIte
   )
 }
 
-function PermanentDeleteDialog({ item, deleting, onClose, onConfirm }: { item: TrashItem; deleting: boolean; onClose: () => void; onConfirm: (confirmation: string) => void }) {
+function PermanentDeleteDialog({ item, deleting, error, onClose, onConfirm }: { item: TrashItem; deleting: boolean; error?: string | null; onClose: () => void; onConfirm: (confirmation: string) => void }) {
   const [confirmation, setConfirmation] = useState('')
   const dialogRef = useModalAccessibility<HTMLElement>({ onClose, closeDisabled: deleting })
   const confirmed = confirmation === permanentDeleteConfirmation
@@ -76,6 +76,7 @@ function PermanentDeleteDialog({ item, deleting, onClose, onConfirm }: { item: T
         <span><ShieldAlert size={24} /></span>
         <h3 id="permanent-delete-title">Hapus permanen data ini?</h3>
         <p>Aksi ini tidak dapat dibatalkan. Hanya Superadmin saat mode pemeliharaan aktif yang dapat melakukannya, dan data yang masih dipakai bagian lain akan ditolak.</p>
+        {error ? <div className="trash-dialog-error" role="alert"><AlertCircle size={16} /><span>{error}</span></div> : null}
         <dl>
           <div><dt>Modul</dt><dd>{moduleLabel(item.module)}</dd></div>
           <div><dt>Data</dt><dd>{item.label}</dd></div>
@@ -144,7 +145,7 @@ export function TrashPage({ service = auditTrashService }: { service?: AuditTras
 
       <div className="trash-safety-note"><ShieldAlert size={18} /><p><strong>Penghapusan permanen memiliki tiga lapis pengaman.</strong> Route Superadmin, maintenance mode aktif, dan frasa konfirmasi wajib divalidasi kembali oleh database.</p></div>
       {restoreTarget ? <RestoreDialog item={restoreTarget} onClose={() => setRestoreTarget(null)} onConfirm={() => void (async () => { if (await restore(restoreTarget)) setRestoreTarget(null) })()} restoring={restoring} /> : null}
-      {deleteTarget ? <PermanentDeleteDialog deleting={deleting} item={deleteTarget} onClose={() => setDeleteTarget(null)} onConfirm={(confirmation) => void (async () => { if (await permanentlyDelete(deleteTarget, confirmation)) setDeleteTarget(null) })()} /> : null}
+      {deleteTarget ? <PermanentDeleteDialog deleting={deleting} error={error} item={deleteTarget} onClose={() => setDeleteTarget(null)} onConfirm={(confirmation) => void (async () => { if (await permanentlyDelete(deleteTarget, confirmation)) setDeleteTarget(null) })()} /> : null}
     </section>
   )
 }

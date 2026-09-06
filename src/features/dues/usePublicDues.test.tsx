@@ -11,6 +11,8 @@ const rows: PublicDuesStatus[] = [{
   wasteEligible: true,
   cashPaid: true,
   wastePaid: false,
+  cashTotal: 30000,
+  wasteTotal: 25000,
 }]
 
 describe('usePublicDues', () => {

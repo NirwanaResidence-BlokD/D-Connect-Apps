@@ -12,10 +12,10 @@ describe('DataWargaPage', () => {
     vi.setSystemTime(new Date('2026-09-05T03:00:00.000Z'))
     vi.mocked(usePublicDues).mockReturnValue({
       rows: [
-        { houseNumber: 'D1', period: '2026-08-01', wasteEligible: true, cashPaid: false, wastePaid: true },
-        { houseNumber: 'D1', period: '2026-09-01', wasteEligible: true, cashPaid: true, wastePaid: false },
-        { houseNumber: 'D14', period: '2026-09-01', wasteEligible: false, cashPaid: false, wastePaid: false },
-        { houseNumber: 'D1', period: '2026-10-01', wasteEligible: true, cashPaid: false, wastePaid: false },
+        { houseNumber: 'D1', period: '2026-08-01', wasteEligible: true, cashPaid: false, wastePaid: true, cashTotal: 0, wasteTotal: 25000 },
+        { houseNumber: 'D1', period: '2026-09-01', wasteEligible: true, cashPaid: true, wastePaid: false, cashTotal: 30000, wasteTotal: 0 },
+        { houseNumber: 'D14', period: '2026-09-01', wasteEligible: false, cashPaid: false, wastePaid: false, cashTotal: 30000, wasteTotal: 0 },
+        { houseNumber: 'D1', period: '2026-10-01', wasteEligible: true, cashPaid: false, wastePaid: false, cashTotal: 0, wasteTotal: 0 },
       ],
       status: 'ready',
       error: null,
@@ -37,6 +37,9 @@ describe('DataWargaPage', () => {
     expect(within(table).getAllByText('Sudah bayar')).toHaveLength(1)
     expect(within(table).getAllByText('Belum bayar')).toHaveLength(2)
     expect(within(table).getByText('Tidak ikut')).toBeInTheDocument()
+    const totalRow = within(table).getByRole('row', { name: /Total pembayaran/ })
+    expect(within(totalRow).getByText(/Rp\s*30\.000/)).toBeInTheDocument()
+    expect(within(totalRow).getByText(/Rp\s*0/)).toBeInTheDocument()
   })
 
   it('offers the previous, current, and next WIB month with their year', () => {
@@ -51,5 +54,8 @@ describe('DataWargaPage', () => {
     expect(screen.getByRole('heading', { name: 'Agustus 2026' })).toBeInTheDocument()
     expect(within(screen.getByRole('table')).getByRole('rowheader', { name: 'D1' })).toBeInTheDocument()
     expect(within(screen.getByRole('table')).queryByRole('rowheader', { name: 'D14' })).not.toBeInTheDocument()
+    const augustTotal = within(screen.getByRole('table')).getByRole('row', { name: /Total pembayaran/ })
+    expect(within(augustTotal).getByText(/Rp\s*0/)).toBeInTheDocument()
+    expect(within(augustTotal).getByText(/Rp\s*25\.000/)).toBeInTheDocument()
   })
 })

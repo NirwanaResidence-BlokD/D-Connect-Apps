@@ -13,6 +13,16 @@ type TrashClient = {
   }
 }
 
+const mediaFinalizeRetryDelays = [0, 150, 450]
+
+function wait(milliseconds: number) {
+  return new Promise<void>((resolve) => setTimeout(resolve, milliseconds))
+}
+
+function isStorageCleanupPending(error: unknown) {
+  return error instanceof Error && /Pembersihan file Storage belum selesai/i.test(error.message)
+}
+
 function requireClient(client: TrashClient | null) {
   if (!client) throw new Error('Supabase belum dikonfigurasi untuk Audit Log dan Trash.')
   return client
@@ -142,11 +152,22 @@ export function createAuditTrashService(
         'File media gagal dibersihkan dari Storage. Row media tetap berada di Trash.',
       )
 
-      dataOrThrow(await database.rpc('finalize_permanent_delete_media', {
-        p_entity_id: entityId,
-        p_cleanup_token: prepared.token,
-        p_confirmation: confirmation,
-      }), 'Pembersihan Storage selesai, tetapi row media belum dapat dihapus. Coba ulangi hapus permanen.')
+      let finalized = false
+      for (const [attempt, delay] of mediaFinalizeRetryDelays.entries()) {
+        if (delay > 0) await wait(delay)
+        try {
+          dataOrThrow(await database.rpc('finalize_permanent_delete_media', {
+            p_entity_id: entityId,
+            p_cleanup_token: prepared.token,
+            p_confirmation: confirmation,
+          }), 'Pembersihan Storage selesai, tetapi row media belum dapat dihapus. Coba ulangi hapus permanen.')
+          finalized = true
+          break
+        } catch (error) {
+          if (!isStorageCleanupPending(error) || attempt === mediaFinalizeRetryDelays.length - 1) throw error
+        }
+      }
+      if (!finalized) throw new Error('Pembersihan Storage selesai, tetapi row media belum dapat dihapus. Coba ulangi hapus permanen.')
     },
   }
 }

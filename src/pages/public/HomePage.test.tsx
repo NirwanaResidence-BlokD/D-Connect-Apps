@@ -149,4 +149,38 @@ describe('HomePage hero navigation', () => {
 
     expect(screen.getByRole('img', { name: 'Kerja bakti warga' })).toHaveAttribute('loading', 'lazy')
   })
+
+  it('renders the live history timeline with a road that spans every item', () => {
+    const configuration = structuredClone(fallbackConfiguration)
+    configuration.homepage.published.sectionVisibility = Object.fromEntries(
+      homepageSectionKeys.map((section) => [section, section === 'history']),
+    ) as HomepageLiveSnapshot['configuration']['homepage']['published']['sectionVisibility']
+    homepageState.snapshot = {
+      configuration,
+      fund: null,
+      agendas: [],
+      aspirations: [],
+      announcements: [],
+      gallery: null,
+      story: {
+        vision: '',
+        missions: [],
+        updatedAt: '2026-08-15T00:00:00.000Z',
+        timeline: [
+          { id: 'history-1', month: 7, year: 2022, title: 'Awal pengembangan', description: 'Kawasan mulai dikembangkan.', mediaId: null, sortOrder: 1, isPublic: true, createdAt: '', updatedAt: '', media: null },
+          { id: 'history-2', month: 3, year: 2026, title: 'Korling terbentuk', description: 'Koordinator lingkungan mulai dibentuk.', mediaId: null, sortOrder: 2, isPublic: true, createdAt: '', updatedAt: '', media: null },
+          { id: 'history-3', month: 6, year: 2026, title: 'Forum warga', description: 'Forum warga mulai berjalan.', mediaId: null, sortOrder: 3, isPublic: true, createdAt: '', updatedAt: '', media: null },
+          { id: 'history-4', month: 9, year: 2026, title: 'Website diluncurkan', description: 'Website resmi mulai hadir.', mediaId: null, sortOrder: 4, isPublic: true, createdAt: '', updatedAt: '', media: null },
+        ],
+      },
+      statistics: { totalHouses: 0, occupiedHouses: 0, agendasThisYear: 0, completedActivities: 0, completedAspirations: 0 },
+      warnings: [],
+    } satisfies HomepageLiveSnapshot
+
+    render(<MemoryRouter><HomePage /></MemoryRouter>)
+
+    expect(document.querySelectorAll('.history-item')).toHaveLength(4)
+    expect(document.querySelector('.history-timeline__road')).toBeInTheDocument()
+    expect(document.querySelector('.history-road')).not.toBeInTheDocument()
+  })
 })

@@ -11,6 +11,8 @@ export type PublicDuesStatus = {
   wasteEligible: boolean
   cashPaid: boolean
   wastePaid: boolean
+  cashTotal: number
+  wasteTotal: number
 }
 
 export class PublicDuesServiceError extends Error {
@@ -34,6 +36,8 @@ function mapRow(row: PublicDuesStatusRow): PublicDuesStatus {
     wasteEligible: Boolean(row.waste_eligible),
     cashPaid: Boolean(row.cash_paid),
     wastePaid: Boolean(row.waste_paid),
+    cashTotal: Number(row.cash_total ?? 0),
+    wasteTotal: Number(row.waste_total ?? 0),
   }
 }
 
@@ -49,7 +53,7 @@ export function createPublicDuesService(client: SupabaseClient<Database> | null 
 
       const { data, error } = await client
         .from('public_dues_status')
-        .select('house_number,period,waste_eligible,cash_paid,waste_paid')
+        .select('house_number,period,waste_eligible,cash_paid,waste_paid,cash_total,waste_total')
 
       if (error) throw serviceError(error)
       return ((data ?? []) as unknown as PublicDuesStatusRow[])

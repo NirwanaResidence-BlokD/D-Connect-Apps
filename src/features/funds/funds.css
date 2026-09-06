@@ -12,7 +12,7 @@
 .funds-button:disabled { cursor: not-allowed; opacity: 0.55; }
 .funds-media-picker-button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: .4rem; border: 1px dashed #a9c8b0; border-radius: .78rem; padding: .65rem .75rem; background: #f4f9f2; color: var(--green-800); font: inherit; font-size: .66rem; font-weight: 800; }
 .public-fund-receipt { width: 84px; height: 64px; margin-top: .55rem; border-radius: .55rem; object-fit: cover; }
-.public-fund-qris { width: min(260px,100%); margin: .5rem auto 1rem; border: 1px solid var(--line); border-radius: .9rem; padding: .5rem; background: white; object-fit: contain; }
+.public-fund-qris { display: block; width: min(260px, 100%); max-height: 300px; margin: 0 auto; border: 1px solid var(--line); border-radius: .9rem; padding: .5rem; background: white; object-fit: contain; }
 .funds-button--primary { background: var(--green-800); color: white; }
 .funds-button--secondary { border-color: var(--line); background: white; color: var(--muted); }
 .funds-button--danger { background: #ad4528; color: white; }
@@ -302,19 +302,53 @@
 .public-payment-section__heading .status-pill { width: max-content; }
 .public-payment-section__heading h2 { margin: 0.2rem 0 0; color: var(--green-950); font-family: 'Fraunces Variable', serif; font-size: 1.55rem; }
 .public-payment-section__heading p { margin: 0; color: var(--muted); font-size: 0.72rem; }
-.public-payment-section__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
-.public-payment-card { display: flex; min-width: 0; gap: 0.65rem; border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.85rem; background: rgba(255,255,255,0.86); }
+.public-payment-section__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-top: 1rem; align-items: stretch; }
+.public-payment-section__empty { margin: 1rem 0 0; border: 1px dashed #c9ddcc; border-radius: .85rem; padding: .8rem .9rem; background: rgba(255,255,255,.62); color: var(--muted); font-size: .68rem; line-height: 1.55; }
+.public-payment-section__hint { margin: 1rem 0 0; border-top: 1px solid rgba(126, 161, 132, .25); padding-top: .9rem; color: var(--muted); font-size: .62rem; line-height: 1.5; }
+.public-payment-card { display: flex; min-width: 0; gap: 0.65rem; min-height: 194px; border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.95rem; background: rgba(255,255,255,0.86); }
+.public-payment-card--qris { min-height: 236px; }
+.public-payment-card--qris { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.public-payment-card--qris > .public-payment-card__icon { position: absolute; top: .95rem; left: .95rem; }
+.public-payment-card--qris .public-payment-card__heading { padding-left: 3rem; }
+.public-payment-card--qris .public-payment-card__detail { padding-left: 3rem; }
+.public-payment-card--qris .public-payment-card__body { width: 100%; }
 .public-payment-card__icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 0.7rem; background: var(--green-100); color: var(--green-700); place-items: center; }
 .public-payment-card__body { min-width: 0; flex: 1; }
-.public-payment-card h3 { margin: 0; color: var(--green-950); font-size: 0.78rem; }
+.public-payment-card__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.public-payment-card__heading h3 { margin: 0; color: var(--green-950); font-size: 0.78rem; }
+.public-payment-card__heading span { display: block; margin-top: .18rem; color: #81938a; font-size: .55rem; font-weight: 750; }
 .public-payment-card__detail { display: flex; align-items: center; gap: 0.35rem; min-width: 0; }
 .public-payment-card p { min-width: 0; margin: 0.25rem 0 0; color: var(--muted); font-size: 0.65rem; line-height: 1.5; overflow-wrap: anywhere; }
 .public-payment-card__copy { display: inline-grid; width: 29px; height: 29px; flex: 0 0 auto; margin-top: 0.2rem; place-items: center; border: 1px solid #cfe1d2; border-radius: 0.55rem; background: var(--green-50); color: var(--green-700); cursor: pointer; }
 .public-payment-card__copy:hover { border-color: var(--green-500); background: var(--green-100); }
 .public-payment-card__copy.is-error { border-color: #e8b8a8; background: #fff5f1; color: #b85334; }
-.public-payment-card .public-fund-qris { margin: 0.65rem 0 0; width: min(180px, 100%); }
+.public-payment-card .public-fund-qris { width: min(180px, 100%); margin: 0; }
+.public-payment-bank { display: grid; align-content: start; gap: .28rem; min-height: 130px; margin-top: 1.05rem; border: 1px solid #d9e8d9; border-radius: .85rem; padding: .85rem; background: linear-gradient(145deg, #f5fbf3, #fffdf8); }
+.public-payment-bank small { color: #7d9186; font-size: .55rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.public-payment-bank strong { color: var(--green-950); font-size: 1.1rem; letter-spacing: .05em; overflow-wrap: anywhere; }
+.public-payment-bank > span { color: var(--muted); font-size: .58rem; overflow-wrap: anywhere; }
+.public-payment-bank__copy { display: inline-flex; width: max-content; min-height: 32px; align-items: center; gap: .35rem; margin-top: .45rem; border: 1px solid #cfe1d2; border-radius: .55rem; padding: .4rem .55rem; background: white; color: var(--green-800); cursor: pointer; font: inherit; font-size: .57rem; font-weight: 850; }
+.public-payment-bank__copy:hover { border-color: var(--green-500); background: var(--green-100); }
+.public-payment-bank__copy.is-error { border-color: #e8b8a8; background: #fff5f1; color: #b85334; }
+.public-qris-viewer { display: grid; width: min(100%, 180px); justify-items: center; gap: .55rem; margin: .7rem auto 0; }
+.public-qris-viewer__preview { display: grid; width: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; }
+.public-qris-viewer__preview:hover .public-fund-qris { border-color: #a8c9ad; box-shadow: 0 8px 22px rgba(11, 57, 35, .12); }
+.public-qris-viewer__preview:focus-visible { outline: 3px solid rgba(33, 173, 93, .26); outline-offset: 4px; border-radius: 1rem; }
+.public-qris-viewer__download { display: inline-flex; width: 100%; min-height: 34px; align-items: center; justify-content: center; justify-self: center; margin-inline: auto; gap: .35rem; border: 1px solid #cfe1d2; border-radius: .62rem; padding: .45rem .65rem; background: var(--green-50); color: var(--green-800); font-size: .6rem; font-weight: 850; text-decoration: none; }
+.public-qris-viewer__download:hover { border-color: var(--green-500); background: var(--green-100); }
+.public-qris-viewer__loading,
+.public-qris-viewer__error { margin: .7rem 0 0; color: var(--muted); font-size: .6rem; text-align: center; }
+.public-qris-lightbox { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgba(8, 31, 20, .78); }
+.public-qris-lightbox__panel { position: relative; display: grid; max-width: min(92vw, 560px); max-height: 92vh; justify-items: center; gap: .85rem; overflow: auto; border: 1px solid rgba(255,255,255,.2); border-radius: 1.2rem; padding: 1.1rem; background: #fbfdf9; box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+.public-qris-lightbox__image { display: block; width: min(78vw, 460px); max-width: 100%; max-height: 72vh; border: 0; border-radius: .75rem; padding: 0; object-fit: contain; }
+.public-qris-lightbox__close { position: absolute; z-index: 1; top: .55rem; right: .55rem; display: grid; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.94); color: var(--green-900); cursor: pointer; place-items: center; }
+.public-qris-lightbox__close:hover { background: white; }
+.public-support-heading { display: flex; align-items: center; gap: .75rem; }
+.public-support-heading h2 { margin: 0; }
 .public-confirm-payment { width: 100%; margin-top: 1rem; }
 .public-confirm-payment__hint { margin-top: 0.9rem !important; color: var(--muted); font-size: 0.65rem; line-height: 1.5; }
+.public-payment-section__footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem; border-top: 1px solid rgba(126, 161, 132, .25); padding-top: .9rem; color: var(--muted); font-size: .62rem; }
+.public-payment-section__footer .button { display: inline-flex; min-height: 34px; align-items: center; gap: .35rem; padding: .45rem .7rem; font-size: .6rem; }
 .public-fund-card {
   display: flex;
   min-width: 0;
@@ -403,6 +437,11 @@
 }
 .public-funds-payment-list { display: grid; gap: 0.55rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .public-funds-payment-list li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   padding: 0.75rem;
@@ -410,6 +449,9 @@
   font-size: 0.72rem;
   font-weight: 750;
 }
+.public-funds-payment-list li > span { display: grid; min-width: 0; gap: .15rem; overflow-wrap: anywhere; }
+.public-funds-payment-list li strong { color: var(--green-800); font-size: .62rem; letter-spacing: .02em; text-transform: uppercase; }
+.public-funds-payment-list li .public-payment-card__copy { margin: 0; }
 .public-funds-transaction-empty {
   border: 1px dashed var(--line);
   border-radius: 0.9rem;
@@ -421,6 +463,17 @@
 @media (max-width: 760px) {
   .public-funds-list { grid-template-columns: 1fr; }
   .public-payment-section__grid { grid-template-columns: 1fr; }
+  .public-payment-section { padding: 1rem; }
+  .public-payment-section__grid { grid-template-columns: 1fr; }
+  .public-payment-card { align-items: flex-start; }
+  .public-payment-card,
+  .public-payment-card--qris { min-height: 0; }
+  .public-payment-section__footer { align-items: stretch; flex-direction: column; }
+  .public-payment-section__footer .button { width: 100%; }
+  .public-fund-qris { max-height: 260px; }
+  .public-qris-lightbox { padding: .65rem; }
+  .public-qris-lightbox__panel { width: min(100%, 440px); padding: .85rem; }
+  .public-qris-lightbox__image { width: min(84vw, 390px); max-height: 68vh; }
   .public-fund-card__footer,
   .public-funds-inline-alert { align-items: flex-start; flex-direction: column; }
 }

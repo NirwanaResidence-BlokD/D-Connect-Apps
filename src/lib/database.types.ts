@@ -2038,10 +2038,12 @@ export type Database = {
       public_dues_status: {
         Row: {
           cash_paid: boolean | null
+          cash_total: number | null
           house_number: string | null
           period: string | null
           waste_eligible: boolean | null
           waste_paid: boolean | null
+          waste_total: number | null
         }
         Relationships: []
       }
