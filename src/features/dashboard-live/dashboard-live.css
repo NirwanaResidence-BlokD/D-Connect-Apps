@@ -1,0 +1,32 @@
+.dashboard-global-tools { position: relative; display: flex; align-items: center; gap: 0.7rem; }
+.dashboard-search > button { display: grid; border: 0; padding: 0; background: transparent; color: var(--muted); place-items: center; }
+.dashboard-mobile-search-trigger { display: none; }
+.dashboard-tool-panel { position: absolute; z-index: 80; top: calc(100% + 0.55rem); right: 0; width: min(430px, calc(100vw - 2rem)); overflow: hidden; border: 1px solid var(--line); border-radius: 0.9rem; background: white; box-shadow: 0 20px 55px rgb(15 39 27 / 20%); }
+.dashboard-tool-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; border-bottom: 1px solid var(--line); padding: 0.75rem; background: #f7faf6; }
+.dashboard-tool-panel > header strong { font-size: 0.65rem; }
+.dashboard-tool-panel > header span { color: var(--muted); font-size: 0.52rem; }
+.dashboard-mobile-search-input { display: none; }
+.dashboard-tool-empty, .dashboard-tool-error { display: flex; min-height: 120px; align-items: center; justify-content: center; gap: 0.4rem; margin: 0; padding: 1rem; color: var(--muted); font-size: 0.61rem; text-align: center; }
+.dashboard-tool-error { color: #9a4128; }
+.dashboard-search-results { display: grid; max-height: 380px; overflow: auto; }
+.dashboard-search-results button { display: grid; gap: 0.18rem; border: 0; border-bottom: 1px solid var(--line); padding: 0.7rem 0.75rem; background: white; color: inherit; text-align: left; }
+.dashboard-search-results button:hover { background: var(--green-50); }
+.dashboard-search-results button > span { color: var(--green-600); font-size: 0.5rem; font-weight: 850; text-transform: uppercase; }
+.dashboard-search-results strong { font-size: 0.64rem; }
+.dashboard-search-results small { overflow: hidden; color: var(--muted); font-size: 0.54rem; text-overflow: ellipsis; white-space: nowrap; }
+.dashboard-notification-panel > div { display: grid; max-height: 410px; overflow: auto; }
+.dashboard-notification-panel > div > button { display: flex; gap: 0.6rem; border: 0; border-bottom: 1px solid var(--line); padding: 0.75rem; background: white; color: inherit; text-align: left; }
+.dashboard-notification-panel > div > button:hover { background: var(--green-50); }
+.dashboard-notification-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 0.6rem; background: var(--green-50); color: var(--green-700); place-items: center; }
+.dashboard-notification-panel button > span:last-child { display: grid; gap: 0.18rem; }
+.dashboard-notification-panel strong { font-size: 0.62rem; }
+.dashboard-notification-panel small { color: #4b5e56; font-size: 0.55rem; line-height: 1.45; }
+.dashboard-notification-panel time { display: inline-flex; align-items: center; gap: 0.2rem; margin-top: 0.15rem; color: var(--muted); font-size: 0.48rem; }
+.dashboard-live-alert { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; border: 1px solid #eccfc4; border-radius: 0.75rem; padding: 0.7rem 0.8rem; background: #fff8f5; color: #8d3f28; font-size: 0.62rem; font-weight: 700; }
+.dashboard-live-alert span { flex: 1; }
+.dashboard-live-alert button { display: inline-flex; align-items: center; gap: 0.3rem; border: 0; background: transparent; color: inherit; font: inherit; }
+.dashboard-live-empty { padding: 1.2rem 0.5rem; color: var(--muted); font-size: 0.61rem; line-height: 1.55; text-align: center; }
+.is-spinning { animation: dashboard-tool-spin 0.8s linear infinite; }
+@keyframes dashboard-tool-spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { .dashboard-global-tools { gap: 0.4rem; } .dashboard-global-tools > .dashboard-search { display: none; } .dashboard-mobile-search-trigger { display: grid; } .dashboard-tool-panel { position: fixed; top: 70px; right: 0.75rem; left: 0.75rem; width: auto; } .dashboard-mobile-search-input { display: flex; align-items: center; gap: 0.4rem; border-bottom: 1px solid var(--line); padding: 0.65rem; } .dashboard-mobile-search-input input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 0.72rem; } }
+@media (prefers-reduced-motion: reduce) { .is-spinning { animation: none; } }

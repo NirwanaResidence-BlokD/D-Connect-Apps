@@ -1,0 +1,216 @@
+.access-page { display: grid; gap: 1rem; color: var(--ink); }
+.access-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.access-page-heading > div:first-child > span { color: var(--green-700); font-size: 0.6rem; font-weight: 850; letter-spacing: 0.09em; text-transform: uppercase; }
+.access-page-heading h2 { margin: 0.3rem 0; color: var(--green-950); font-family: 'Fraunces Variable', serif; font-size: 2rem; font-weight: 620; }
+.access-page-heading p { margin: 0; color: var(--muted); font-size: 0.7rem; }
+.access-page-heading > div:last-child { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+
+.access-button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 0.4rem; border: 1px solid transparent; border-radius: 0.72rem; padding: 0.65rem 0.85rem; font-size: 0.63rem; font-weight: 850; }
+.access-button:disabled { cursor: not-allowed; opacity: 0.55; }
+.access-button--primary { background: var(--green-800); color: white; box-shadow: 0 8px 20px rgba(7,91,58,0.16); }
+.access-button--secondary { border-color: var(--line); background: white; color: var(--muted); }
+.access-button--danger { background: #a9462b; color: white; }
+
+.access-alert { display: flex; align-items: center; gap: 0.55rem; border: 1px solid; border-radius: 0.8rem; padding: 0.75rem 0.9rem; font-size: 0.66rem; font-weight: 750; }
+.access-alert span { flex: 1; }
+.access-alert button { display: grid; border: 0; padding: 0.2rem; background: transparent; color: inherit; place-items: center; }
+.access-alert--success { border-color: #cce3ce; background: #f0f9ef; color: #17603c; }
+.access-alert--error { border-color: #f0cfc4; background: #fff5f1; color: #a44229; }
+
+.access-overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.access-overview-grid article { display: flex; align-items: center; gap: 0.7rem; border: 1px solid #dfe6df; border-radius: 0.95rem; padding: 1rem; background: white; }
+.access-overview-grid article > svg { box-sizing: content-box; border-radius: 0.75rem; padding: 0.65rem; background: var(--green-100); color: var(--green-700); }
+.access-overview-grid article div { display: grid; }
+.access-overview-grid span { color: var(--muted); font-size: 0.56rem; font-weight: 750; }
+.access-overview-grid strong { margin-top: 0.15rem; color: var(--green-950); font-size: 1.12rem; }
+
+.access-panel { overflow: hidden; border: 1px solid #dfe6df; border-radius: 1rem; background: white; }
+.access-panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid #e8eee9; padding: 0.85rem 1rem; }
+.access-panel-toolbar label,
+.access-permission-search { display: flex; width: min(320px, 100%); min-height: 42px; align-items: center; gap: 0.5rem; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0 0.7rem; background: #f8faf8; color: #80908a; }
+.access-panel-toolbar input,
+.access-permission-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 0.66rem; }
+.access-panel-toolbar > div { display: flex; align-items: center; gap: 0.5rem; }
+.access-panel-toolbar select { min-height: 42px; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0 0.7rem; background: white; color: var(--ink); font-size: 0.63rem; }
+.access-table-wrap { overflow-x: auto; }
+.access-table { width: 100%; border-collapse: collapse; }
+.access-table th { padding: 0.7rem 1rem; background: #f8faf8; color: #7f8d88; font-size: 0.52rem; font-weight: 850; text-align: left; text-transform: uppercase; white-space: nowrap; }
+.access-table td { border-top: 1px solid #edf1ed; padding: 0.85rem 1rem; color: #52645e; font-size: 0.61rem; vertical-align: middle; }
+.access-table td > strong { display: block; color: var(--green-950); font-size: 0.67rem; }
+.access-table td > small { display: block; margin-top: 0.2rem; color: #8b9a94; font-size: 0.5rem; }
+.access-status { display: inline-flex; border-radius: 999px; padding: 0.35rem 0.52rem; font-size: 0.53rem; font-weight: 850; }
+.access-status--active { background: var(--green-100); color: var(--green-700); }
+.access-status--inactive { background: #f1f2f1; color: #7d8884; }
+.access-table-actions > div { display: flex; justify-content: flex-end; gap: 0.35rem; }
+.access-table-actions button,
+.access-role-detail > header button { min-height: 34px; border: 1px solid #d5e5d7; border-radius: 0.62rem; padding: 0.4rem 0.58rem; background: var(--green-50); color: var(--green-700); font-size: 0.53rem; font-weight: 850; white-space: nowrap; }
+.access-table-actions button.is-danger,
+.access-role-detail > header button.is-danger { border-color: #efd7cd; background: #fff7f3; color: #a84b2c; }
+.access-table-actions button:disabled,
+.access-role-detail > header button:disabled { cursor: not-allowed; opacity: 0.45; }
+.access-pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #e8eee9; padding: 0.75rem 1rem; background: #fbfdfb; }
+.access-pagination > span { color: var(--muted); font-size: 0.58rem; }
+.access-pagination > div { display: flex; gap: 0.35rem; }
+.access-pagination button { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 0.62rem; background: white; color: var(--green-700); }
+.access-pagination button:disabled { cursor: not-allowed; color: #aab4b0; opacity: 0.6; }
+
+.access-empty,
+.access-state { display: grid; min-height: 300px; place-items: center; align-content: center; border: 1px dashed #c9d6cb; border-radius: 1rem; padding: 2rem; background: rgba(255,255,255,0.72); color: #879791; text-align: center; }
+.access-empty { min-height: 240px; border: 0; border-radius: 0; }
+.access-empty h3,
+.access-state h2 { margin: 0.8rem 0 0.35rem; color: var(--green-950); }
+.access-empty p,
+.access-state p { max-width: 440px; margin: 0 0 1rem; color: var(--muted); font-size: 0.65rem; line-height: 1.6; }
+.access-state--error { color: #aa4a2d; }
+
+.access-role-layout { display: grid; min-height: 620px; grid-template-columns: 270px minmax(0, 1fr); overflow: hidden; border: 1px solid #dfe6df; border-radius: 1rem; background: white; }
+.access-role-sidebar { border-right: 1px solid #e2e9e3; background: #fbfcfb; }
+.access-role-sidebar > header { display: flex; min-height: 58px; align-items: center; justify-content: space-between; border-bottom: 1px solid #e5ebe6; padding: 0 1rem; color: var(--muted); font-size: 0.58rem; font-weight: 800; text-transform: uppercase; }
+.access-role-sidebar > header strong { display: grid; width: 25px; height: 25px; border-radius: 50%; background: var(--green-100); color: var(--green-700); font-size: 0.57rem; place-items: center; }
+.access-role-sidebar > button { display: flex; width: 100%; align-items: center; gap: 0.6rem; border: 0; border-bottom: 1px solid #edf1ed; padding: 0.75rem 0.85rem; background: transparent; color: var(--ink); text-align: left; }
+.access-role-sidebar > button.is-active { background: var(--green-50); box-shadow: inset 3px 0 var(--green-600); }
+.access-role-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 0.65rem; background: white; color: var(--green-700); place-items: center; }
+.access-role-sidebar > button > span:last-child { display: grid; min-width: 0; }
+.access-role-sidebar strong { font-size: 0.63rem; }
+.access-role-sidebar small { margin-top: 0.2rem; color: #82918b; font-size: 0.49rem; }
+.access-role-detail { min-width: 0; padding: 1.1rem; }
+.access-role-detail > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.access-role-detail > header > div:first-child > span { color: var(--green-700); font-size: 0.54rem; font-weight: 850; text-transform: uppercase; }
+.access-role-detail h3 { margin: 0.25rem 0; color: var(--green-950); font-size: 1.1rem; }
+.access-role-detail p { margin: 0; color: var(--muted); font-size: 0.62rem; }
+.access-role-detail > header > div:last-child { display: flex; gap: 0.4rem; }
+.access-role-metrics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.access-role-metrics span { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #dce8dd; border-radius: 999px; padding: 0.48rem 0.65rem; background: var(--green-50); color: var(--green-700); font-size: 0.54rem; }
+.access-permission-search { width: 100%; margin-bottom: 0.75rem; }
+.access-permission-readonly { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+.access-permission-readonly > section { overflow: hidden; border: 1px solid #e0e7e1; border-radius: 0.8rem; }
+.access-permission-readonly > section > header { display: flex; justify-content: space-between; padding: 0.55rem 0.7rem; background: #f7faf7; font-size: 0.56rem; }
+.access-permission-readonly > section > div { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border-top: 1px solid #edf1ed; padding: 0.55rem 0.7rem; opacity: 0.55; }
+.access-permission-readonly > section > div.is-enabled { opacity: 1; background: #fcfefc; }
+.access-permission-readonly > section > div > span:first-child { display: grid; min-width: 0; }
+.access-permission-readonly > section > div strong { overflow: hidden; font-size: 0.55rem; text-overflow: ellipsis; }
+.access-permission-readonly > section > div small { margin-top: 0.14rem; color: #82918b; font-size: 0.46rem; }
+.access-permission-readonly > section > div > span:last-child { flex: 0 0 auto; color: var(--green-700); font-size: 0.48rem; font-weight: 850; }
+
+.access-dialog-backdrop { position: fixed; z-index: 220; inset: 0; display: grid; overflow-y: auto; padding: 2rem 1rem; background: rgba(4,38,26,0.58); place-items: center; backdrop-filter: blur(5px); }
+.access-dialog { width: min(560px, 100%); max-height: calc(100vh - 4rem); overflow-y: auto; border: 1px solid #d9e3db; border-radius: 1rem; padding: 1.2rem; background: white; box-shadow: 0 32px 100px rgba(4,38,26,0.28); }
+.access-dialog--large { width: min(820px, 100%); }
+.access-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.access-dialog__header > div > span { color: var(--green-700); font-size: 0.56rem; font-weight: 850; text-transform: uppercase; }
+.access-dialog__header h2 { margin: 0.25rem 0; color: var(--green-950); font-family: 'Fraunces Variable', serif; font-size: 1.4rem; }
+.access-dialog__header p { max-width: 620px; margin: 0; color: var(--muted); font-size: 0.61rem; line-height: 1.55; }
+.access-dialog__header > button { display: grid; width: 38px; height: 38px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 0.68rem; background: white; color: var(--muted); place-items: center; }
+.access-dialog__actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+
+.access-form { display: grid; gap: 0.75rem; }
+.access-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.access-form label,
+.access-form-grid label,
+.access-form-field { display: grid; gap: 0.35rem; color: #687a73; font-size: 0.57rem; font-weight: 800; }
+.access-form input,
+.access-form-grid input,
+.access-form-field textarea { width: 100%; min-height: 43px; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.65rem 0.72rem; outline: 0; background: #f9fbf9; color: var(--ink); font-size: 0.65rem; font-weight: 600; }
+.access-form-field textarea { resize: vertical; }
+.access-form input:focus,
+.access-form-grid input:focus,
+.access-form-field textarea:focus { border-color: var(--green-500); box-shadow: 0 0 0 4px rgba(33,173,93,0.09); }
+.access-form label > small,
+.access-form-grid label > small,
+.access-role-picker > small { color: #b24e2d; font-size: 0.5rem; font-weight: 700; }
+.access-password-control { display: flex; min-height: 43px; align-items: center; gap: 0.4rem; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0 0.65rem; background: #f9fbf9; color: #7c8d86; }
+.access-password-control input { min-height: 40px; border: 0; padding-inline: 0; box-shadow: none !important; }
+.access-password-control button { display: grid; border: 0; padding: 0.2rem; background: transparent; color: inherit; place-items: center; }
+.access-password-note,
+.access-warning,
+.access-confirm-summary { display: flex; align-items: flex-start; gap: 0.5rem; border: 1px solid #cfe2d2; border-radius: 0.72rem; padding: 0.72rem; background: var(--green-50); color: #426d59; font-size: 0.58rem; line-height: 1.5; }
+.access-password-note svg,
+.access-warning svg,
+.access-confirm-summary svg { flex: 0 0 auto; }
+.access-warning { border-color: #efd9bc; background: #fff9ed; color: #976024; }
+.access-warning--danger { border-color: #efcfc3; background: #fff6f2; color: #a44429; }
+.access-confirm-summary { display: grid; }
+.access-confirm-summary p { margin: 0.25rem 0 0; }
+.access-form-error { margin: 0; color: #b24e2d; font-size: 0.57rem; font-weight: 750; }
+
+.access-role-picker { margin: 0; border: 0; padding: 0; }
+.access-role-picker legend { margin-bottom: 0.45rem; color: #687a73; font-size: 0.57rem; font-weight: 800; }
+.access-role-picker > div,
+.access-role-picker--dialog { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.access-role-picker label { position: relative; display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.65rem; background: #fbfcfb; color: #72827c; cursor: pointer; }
+.access-role-picker label.is-selected { border-color: var(--green-500); background: var(--green-50); color: var(--green-700); }
+.access-role-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.access-role-picker label > span { display: grid; }
+.access-role-picker label strong { color: var(--ink); font-size: 0.58rem; }
+.access-role-picker label small { margin-top: 0.14rem; color: #84938d; font-size: 0.47rem; }
+
+.access-permission-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
+.access-permission-groups > section { overflow: hidden; border: 1px solid #dfe7e0; border-radius: 0.78rem; }
+.access-permission-groups > section > header { display: flex; justify-content: space-between; padding: 0.55rem 0.65rem; background: #f6f9f6; color: #62756d; font-size: 0.55rem; font-weight: 850; }
+.access-permission-groups > section > div { display: grid; }
+.access-permission-groups label { position: relative; display: flex; align-items: center; gap: 0.45rem; border-top: 1px solid #edf1ed; padding: 0.55rem 0.65rem; cursor: pointer; }
+.access-permission-groups label.is-selected { background: #fbfefb; }
+.access-permission-groups input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.access-permission-check { display: grid; width: 20px; height: 20px; flex: 0 0 auto; border: 1px solid #cbd8cd; border-radius: 0.38rem; color: var(--green-700); place-items: center; }
+.access-permission-groups label.is-selected .access-permission-check { border-color: var(--green-500); background: var(--green-50); }
+.access-permission-groups label > span:last-child { display: grid; min-width: 0; }
+.access-permission-groups label strong { overflow: hidden; color: var(--ink); font-size: 0.53rem; text-overflow: ellipsis; }
+.access-permission-groups label small { margin-top: 0.14rem; color: #81908a; font-size: 0.45rem; }
+.access-review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
+.access-review-grid > div { display: grid; align-content: start; gap: 0.25rem; border: 1px solid #dfe7e0; border-radius: 0.72rem; padding: 0.7rem; background: #fbfcfb; }
+.access-review-grid strong { margin-bottom: 0.25rem; color: var(--green-950); font-size: 0.57rem; }
+.access-review-grid span { color: #687a73; font-size: 0.49rem; }
+
+.access-loading { animation: access-fade 0.2s ease; }
+.access-loading span { min-height: 105px; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: linear-gradient(100deg,#eaf0ea 30%,#f8faf8 50%,#eaf0ea 70%); background-size: 220% 100%; animation: access-wave 1.2s linear infinite; }
+.access-loading span:first-child { min-height: 76px; }
+.access-loading span:last-child { min-height: 360px; }
+@keyframes access-wave { to { background-position-x: -220%; } }
+@keyframes access-fade { from { opacity: 0; } }
+
+@media (max-width: 960px) {
+  .access-role-layout { grid-template-columns: 220px minmax(0,1fr); }
+  .access-permission-readonly,
+  .access-permission-groups { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .access-page-heading { display: grid; }
+  .access-page-heading h2 { font-size: 1.55rem; }
+  .access-page-heading > div:last-child { justify-content: flex-start; }
+  .access-overview-grid { grid-template-columns: 1fr; }
+  .access-panel-toolbar { display: grid; }
+  .access-panel-toolbar label { width: 100%; }
+  .access-panel-toolbar > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .access-table,
+  .access-table tbody { display: block; }
+  .access-table thead { display: none; }
+  .access-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; border-top: 1px solid #e5ece6; padding: 0.9rem; }
+  .access-table td { display: grid; gap: 0.15rem; border: 0; padding: 0; }
+  .access-table td::before { content: attr(data-label); color: #91a09a; font-size: 0.47rem; font-weight: 800; text-transform: uppercase; }
+  .access-table-actions { grid-column: 1 / -1; }
+  .access-table-actions::before { display: none !important; }
+  .access-table-actions > div { display: grid; grid-template-columns: repeat(3,1fr); }
+  .access-role-layout { display: block; }
+  .access-role-sidebar { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid #e2e9e3; }
+  .access-role-sidebar > header { display: none; }
+  .access-role-sidebar > button { min-width: 190px; border-right: 1px solid #edf1ed; border-bottom: 0; }
+  .access-role-detail > header { display: grid; }
+  .access-dialog-backdrop { align-items: end; padding: 0; }
+  .access-dialog { width: 100%; max-height: 92vh; border-radius: 1.1rem 1.1rem 0 0; padding: 1rem; }
+}
+
+@media (max-width: 500px) {
+  .access-page-heading > div:last-child,
+  .access-form-grid,
+  .access-role-picker > div,
+  .access-role-picker--dialog,
+  .access-review-grid { grid-template-columns: 1fr; }
+  .access-page-heading > div:last-child { display: grid; }
+  .access-panel-toolbar > div { grid-template-columns: 1fr; }
+  .access-table tr { grid-template-columns: 1fr; }
+  .access-table-actions { grid-column: auto; }
+  .access-table-actions > div { grid-template-columns: 1fr; }
+  .access-dialog__actions { display: grid; grid-template-columns: 1fr; }
+  .access-dialog__actions .access-button--primary,
+  .access-dialog__actions .access-button--danger { grid-row: 1; }
+}

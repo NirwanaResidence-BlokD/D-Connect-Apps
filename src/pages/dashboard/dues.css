@@ -1,0 +1,441 @@
+.dues-page {
+  display: grid;
+  gap: 1rem;
+  color: var(--ink);
+}
+
+.dues-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dues-heading > div:first-child > span,
+.dues-list-panel__header > div > span,
+.dues-recent-panel header > div > span {
+  color: var(--green-700);
+  font-size: 0.6rem;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.dues-heading h2 {
+  margin: 0.3rem 0;
+  font-family: 'Fraunces Variable', serif;
+  color: var(--green-950);
+  font-size: 2rem;
+  font-weight: 620;
+}
+
+.dues-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.dues-heading__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+
+.dues-privacy-chip,
+.dues-readonly-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid #d5e6d7;
+  border-radius: 999px;
+  padding: 0.6rem 0.75rem;
+  background: var(--green-50);
+  color: var(--green-700);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.dues-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid;
+  border-radius: 0.8rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.68rem;
+  font-weight: 750;
+}
+
+.dues-alert span { flex: 1; }
+.dues-alert button { display: grid; border: 0; padding: 0.2rem; background: transparent; color: inherit; place-items: center; }
+.dues-alert--success { border-color: #cce3ce; background: #f0f9ef; color: #17603c; }
+.dues-alert--error { border-color: #f0cfc4; background: #fff5f1; color: #a44229; }
+
+.dues-toolbar {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.8fr) minmax(210px, 1fr) minmax(180px, 0.75fr);
+  gap: 0.75rem;
+  border: 1px solid #dfe6df;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: white;
+}
+
+.dues-toolbar label,
+.dues-toolbar__rate,
+.dues-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.dues-toolbar label > span,
+.dues-toolbar__rate > span,
+.dues-field > span:first-child,
+.dues-fieldset legend {
+  color: #6b7c76;
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.dues-toolbar input,
+.dues-toolbar select,
+.dues-control,
+.dues-field textarea,
+.dues-field > input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 0.72rem;
+  padding: 0.65rem 0.75rem;
+  outline: 0;
+  background: #f9fbf9;
+  color: var(--ink);
+  font-size: 0.7rem;
+}
+
+.dues-toolbar input:focus,
+.dues-toolbar select:focus,
+.dues-control:focus-within,
+.dues-field textarea:focus,
+.dues-field > input:focus {
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 4px rgba(33, 173, 93, 0.09);
+}
+
+.dues-toolbar__rate {
+  align-content: center;
+  border-left: 1px solid var(--line);
+  padding-left: 1rem;
+}
+
+.dues-toolbar__rate > div { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.dues-toolbar__rate strong { color: var(--green-800); font-size: 1rem; }
+.dues-toolbar__rate button { border: 0; padding: 0.25rem; background: transparent; color: var(--green-700); font-size: 0.55rem; font-weight: 850; }
+
+.dues-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.dues-summary-grid article {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid #dfe6df;
+  border-radius: 0.95rem;
+  padding: 1rem;
+  background: white;
+}
+
+.dues-summary-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 0.8rem;
+  place-items: center;
+}
+
+.dues-summary-icon--green { background: var(--green-100); color: var(--green-700); }
+.dues-summary-icon--orange { background: var(--orange-100); color: var(--orange-600); }
+.dues-summary-grid article div { display: grid; min-width: 0; }
+.dues-summary-grid small { color: var(--muted); font-size: 0.56rem; font-weight: 750; }
+.dues-summary-grid strong { overflow: hidden; margin: 0.15rem 0; color: var(--green-950); font-size: 1.08rem; text-overflow: ellipsis; white-space: nowrap; }
+.dues-summary-grid article div > span { color: #85938e; font-size: 0.53rem; }
+
+.dues-arrears-panel {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.9fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #f0cfbc;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: linear-gradient(110deg, #fff8f2, #fffdf8);
+}
+
+.dues-arrears-panel > div:first-child { display: flex; align-items: center; gap: 0.75rem; }
+.dues-arrears-panel__icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; border-radius: 0.85rem; background: var(--orange-100); color: var(--orange-600); place-items: center; }
+.dues-arrears-panel > div:first-child div > span { color: var(--orange-600); font-size: 0.56rem; font-weight: 850; text-transform: uppercase; }
+.dues-arrears-panel h3 { margin: 0.2rem 0; color: #7b381b; font-size: 0.95rem; }
+.dues-arrears-panel p { margin: 0; color: #8f6c5d; font-size: 0.57rem; }
+.dues-arrears-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+.dues-arrears-list > span { display: grid; border: 1px solid #f1ded3; border-radius: 0.7rem; padding: 0.55rem 0.65rem; background: rgba(255, 255, 255, 0.74); }
+.dues-arrears-list strong { color: #783e25; font-size: 0.66rem; }
+.dues-arrears-list small { overflow: hidden; margin-top: 0.15rem; color: #a06e57; font-size: 0.51rem; text-overflow: ellipsis; white-space: nowrap; }
+
+.dues-list-panel,
+.dues-recent-panel {
+  overflow: hidden;
+  border: 1px solid #dfe6df;
+  border-radius: 1rem;
+  background: white;
+}
+
+.dues-list-panel__header,
+.dues-recent-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #e8eee9;
+  padding: 1rem 1.1rem;
+}
+
+.dues-list-panel__header h3,
+.dues-recent-panel header h3 { margin: 0.25rem 0 0; font-size: 0.9rem; }
+.dues-recent-panel header > svg { color: var(--green-700); }
+.dues-list-tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+.dues-search { display: flex; width: min(280px, 100%); min-height: 40px; align-items: center; gap: 0.5rem; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0 0.7rem; background: #f8faf8; color: #80908a; }
+.dues-search:focus-within { border-color: var(--green-500); box-shadow: 0 0 0 4px rgba(33, 173, 93, 0.08); }
+.dues-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 0.65rem; }
+.dues-list-tools > .dconnect-select { min-width: 170px; }
+.dues-list-tools > .dconnect-select select { min-height: 40px; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0 0.7rem; background: white; color: var(--ink); font-size: 0.61rem; }
+
+.dues-table-wrap { overflow-x: auto; }
+.dues-table { width: 100%; border-collapse: collapse; }
+.dues-table th { padding: 0.7rem 1rem; background: #f8faf8; color: #7f8d88; font-size: 0.53rem; font-weight: 850; text-align: left; text-transform: uppercase; white-space: nowrap; }
+.dues-table td { border-top: 1px solid #edf1ed; padding: 0.8rem 1rem; color: #52645e; font-size: 0.62rem; vertical-align: middle; }
+.dues-table tbody tr:hover { background: #fbfdfb; }
+.dues-table td > strong { color: var(--green-950); font-size: 0.67rem; }
+.dues-table td > small { display: block; margin-top: 0.22rem; color: #91a09a; font-size: 0.5rem; }
+.dues-table__select { width: 44px; padding-right: 0 !important; text-align: center !important; }
+.dues-table__select input { width: 17px; height: 17px; accent-color: var(--green-700); }
+.dues-status { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 999px; padding: 0.35rem 0.5rem; font-size: 0.54rem; font-weight: 850; white-space: nowrap; }
+.dues-status--paid { background: var(--green-100); color: var(--green-700); }
+.dues-status--pending { background: #fff2e4; color: #bc5c1a; }
+.dues-arrears-value { color: #b55226 !important; }
+.dues-clear-label { color: #709181; font-size: 0.56rem; font-weight: 750; }
+.dues-table__action { text-align: right; }
+.dues-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.35rem; }
+.dues-row-action { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 0.25rem; border: 1px solid #cfe2d2; border-radius: 0.65rem; padding: 0.45rem 0.65rem; background: var(--green-50); color: var(--green-700); font-size: 0.56rem; font-weight: 850; white-space: nowrap; }
+.dues-row-action--correction { border-color: #ecd8cf; background: #fff8f4; color: #a84c2c; }
+.dues-row-action--whatsapp { border-color: #cce8d4; background: #effbf2; color: #14743d; }
+.dues-readonly-label { color: #929f9a; font-size: 0.53rem; font-weight: 750; }
+
+.dues-bulk-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; border-bottom: 1px solid #cfe2d2; padding: 0.7rem 1rem; background: var(--green-50); }
+.dues-bulk-bar > span { display: grid; gap: 0.15rem; }
+.dues-bulk-bar strong { color: var(--green-900); font-size: 0.66rem; }
+.dues-bulk-bar small { color: #668075; font-size: 0.54rem; }
+.dues-bulk-bar > div { display: flex; gap: 0.45rem; }
+.dues-bulk-bar button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 0.35rem; border: 1px solid #c8dbc9; border-radius: 0.65rem; padding: 0.5rem 0.7rem; background: white; color: var(--green-800); font-size: 0.57rem; font-weight: 850; }
+.dues-bulk-bar button.is-primary { border-color: var(--green-800); background: var(--green-800); color: white; }
+
+.dues-pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #e8eee9; padding: 0.75rem 1rem; background: #fbfdfb; }
+.dues-pagination > span { color: var(--muted); font-size: 0.58rem; }
+.dues-pagination > div { display: flex; gap: 0.35rem; }
+.dues-pagination button { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 0.62rem; background: white; color: var(--green-700); }
+.dues-pagination button:disabled { cursor: not-allowed; color: #aab4b0; opacity: 0.6; }
+
+.dues-list-empty,
+.dues-state-panel {
+  display: grid;
+  min-height: 250px;
+  place-items: center;
+  align-content: center;
+  padding: 2rem;
+  color: #8b9b95;
+  text-align: center;
+}
+
+.dues-list-empty h3,
+.dues-state-panel h2 { margin: 0.8rem 0 0.35rem; color: var(--green-950); }
+.dues-list-empty p,
+.dues-state-panel p { max-width: 460px; margin: 0 0 1rem; color: var(--muted); font-size: 0.65rem; line-height: 1.6; }
+.dues-state-panel { min-height: 420px; border: 1px dashed #c9d6cb; border-radius: 1rem; background: rgba(255, 255, 255, 0.72); }
+.dues-state-panel--error { color: #b85334; }
+
+.dues-recent-list { display: grid; }
+.dues-recent-list article { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.65rem; border-top: 1px solid #edf1ed; padding: 0.75rem 1rem; }
+.dues-recent-list article:first-child { border-top: 0; }
+.dues-recent-list__icon { display: grid; width: 34px; height: 34px; border-radius: 0.65rem; background: var(--green-50); color: var(--green-700); place-items: center; }
+.dues-recent-list article > div { display: grid; min-width: 0; }
+.dues-recent-list article > div > strong { overflow: hidden; color: var(--green-950); font-size: 0.62rem; text-overflow: ellipsis; white-space: nowrap; }
+.dues-recent-list article > div > span,
+.dues-recent-list article > div > small { margin-top: 0.2rem; color: #899892; font-size: 0.51rem; }
+.dues-recent-list article > div:last-child { text-align: right; }
+.dues-recent-empty { padding: 1.5rem; color: var(--muted); font-size: 0.64rem; text-align: center; }
+.dues-readonly-notice { justify-self: start; border-radius: 0.75rem; }
+.dues-readonly-notice code { font-size: 0.58rem; }
+
+.dues-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 0.72rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.64rem;
+  font-weight: 850;
+}
+
+.dues-button:disabled { cursor: not-allowed; opacity: 0.58; }
+.dues-button--primary { background: var(--green-800); color: white; }
+.dues-button--secondary { border-color: var(--line); background: white; color: var(--muted); }
+.dues-button--danger { background: #ad4528; color: white; }
+
+.dues-dialog-backdrop {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+  background: rgba(4, 38, 26, 0.56);
+  place-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.dues-dialog {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  border: 1px solid #d9e3db;
+  border-radius: 1rem;
+  padding: 1.2rem;
+  background: white;
+  box-shadow: 0 32px 100px rgba(4, 38, 26, 0.28);
+}
+
+.dues-correction-dialog { width: min(520px, 100%); }
+.dues-bulk-payment-dialog { width: min(620px, 100%); }
+.dues-rate-dialog { width: min(560px, 100%); }
+.dues-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.dues-dialog__header > div > span { color: var(--green-700); font-size: 0.58rem; font-weight: 850; text-transform: uppercase; }
+.dues-dialog__header h2 { margin: 0.25rem 0; color: var(--green-950); font-family: 'Fraunces Variable', serif; font-size: 1.4rem; }
+.dues-dialog__header p { margin: 0; color: var(--muted); font-size: 0.64rem; }
+.dues-icon-button { display: grid; width: 38px; height: 38px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 0.68rem; background: white; color: var(--muted); place-items: center; }
+.dues-fieldset { min-width: 0; margin: 0 0 1rem; border: 0; padding: 0; }
+.dues-fieldset legend { margin-bottom: 0.55rem; }
+.dues-period-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+.dues-period-option { position: relative; display: flex; min-width: 0; align-items: center; gap: 0.48rem; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.55rem; background: #fbfcfb; cursor: pointer; }
+.dues-period-option.is-selected { border-color: var(--green-500); background: var(--green-50); }
+.dues-period-option.is-paid { background: #f2f5f2; color: #8b9893; cursor: not-allowed; }
+.dues-period-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.dues-period-option__check { display: grid; width: 21px; height: 21px; flex: 0 0 auto; border: 1px solid #ccd8ce; border-radius: 0.4rem; color: var(--green-700); place-items: center; }
+.dues-period-option.is-selected .dues-period-option__check { border-color: var(--green-500); background: white; }
+.dues-period-option > span:last-child { display: grid; min-width: 0; }
+.dues-period-option strong { overflow: hidden; color: var(--ink); font-size: 0.56rem; text-overflow: ellipsis; white-space: nowrap; }
+.dues-period-option small { margin-top: 0.12rem; color: #82918c; font-size: 0.48rem; }
+.dues-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.dues-field { margin-bottom: 0.8rem; }
+.dues-field > span:first-child small { font-weight: 600; }
+.dues-control { display: flex; align-items: center; gap: 0.45rem; padding: 0 0.65rem; color: #80908a; }
+.dues-control input,
+.dues-control select { width: 100%; min-height: 42px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 0.66rem; }
+.dues-field textarea { min-height: 72px; resize: vertical; }
+.dues-payment-total { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; border: 1px solid #d2e4d4; border-radius: 0.8rem; padding: 0.75rem; background: var(--green-50); }
+.dues-payment-total > span { display: flex; align-items: center; gap: 0.4rem; color: var(--green-700); font-size: 0.61rem; font-weight: 800; }
+.dues-payment-total > strong { color: var(--green-950); font-size: 0.84rem; }
+.dues-payment-total > small { grid-column: 1 / -1; overflow: hidden; color: #71857b; font-size: 0.5rem; text-overflow: ellipsis; white-space: nowrap; }
+.dues-bulk-summary { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.9rem; border: 1px solid #d2e4d4; border-radius: 0.8rem; padding: 0.75rem; background: var(--green-50); color: var(--green-700); }
+.dues-bulk-summary svg { flex: 0 0 auto; }
+.dues-bulk-summary div { display: grid; min-width: 0; gap: 0.18rem; }
+.dues-bulk-summary strong { color: var(--green-950); font-size: 0.65rem; line-height: 1.5; }
+.dues-bulk-summary span { color: #71857b; font-size: 0.55rem; }
+.dues-review { display: grid; gap: 0.55rem; }
+.dues-review > div:not(.dues-rate-confirmation) { display: grid; gap: 0.16rem; border: 1px solid var(--line); border-radius: 0.72rem; padding: 0.72rem; background: #f9fbf9; }
+.dues-review > div:not(.dues-rate-confirmation) > span { color: #71857b; font-size: 0.54rem; font-weight: 800; text-transform: uppercase; }
+.dues-review > div:not(.dues-rate-confirmation) > strong { color: var(--green-950); font-size: 0.72rem; line-height: 1.45; }
+.dues-review > div:not(.dues-rate-confirmation) > small { color: #71857b; font-size: 0.55rem; }
+.dues-dialog__actions { display: flex; justify-content: flex-end; gap: 0.55rem; margin-top: 1rem; }
+.dues-correction-dialog__title { display: flex; align-items: center; gap: 0.65rem; }
+.dues-warning-icon { display: grid; width: 42px; height: 42px; border-radius: 0.75rem; background: #ffeadf; color: #b54e2c; place-items: center; }
+.dues-correction-dialog > p { color: #52645e; font-size: 0.67rem; line-height: 1.65; }
+.dues-correction-note { display: flex; align-items: flex-start; gap: 0.5rem; border: 1px solid #f0d8cc; border-radius: 0.72rem; padding: 0.7rem; background: #fff8f4; color: #9b4b31; font-size: 0.59rem; line-height: 1.5; }
+.dues-correction-note svg { flex: 0 0 auto; margin-top: 0.08rem; }
+.dues-reports-dialog { width: min(680px, 100%); }
+.dues-report-period,
+.dues-report-preview { display: grid; gap: 0.35rem; border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.75rem; background: #f9fbf9; }
+.dues-report-period span,
+.dues-report-preview span { color: #6b7c76; font-size: 0.58rem; font-weight: 800; }
+.dues-report-period strong,
+.dues-report-preview strong { color: var(--green-950); font-size: 0.78rem; }
+.dues-report-preview { margin-top: 0.9rem; border-color: #d2e4d4; background: var(--green-50); }
+.dues-report-preview small { color: #71857b; font-size: 0.55rem; }
+.dues-report-error { margin: 0.75rem 0 0; color: #a44229; font-size: 0.62rem; }
+.dues-rate-confirmation { display: flex; align-items: flex-start; gap: 0.5rem; border: 1px solid #cfe2d2; border-radius: 0.72rem; padding: 0.75rem; background: var(--green-50); color: #42705b; font-size: 0.6rem; line-height: 1.55; }
+.dues-rate-confirmation svg { flex: 0 0 auto; color: var(--green-700); }
+
+.dues-loading { animation: dues-fade-in 0.2s ease; }
+.dues-loading__heading,
+.dues-loading__cards span,
+.dues-loading__panel { overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: linear-gradient(100deg, #eaf0ea 30%, #f8faf8 50%, #eaf0ea 70%); background-size: 220% 100%; animation: dues-skeleton-wave 1.2s linear infinite; }
+.dues-loading__heading { min-height: 80px; }
+.dues-loading__cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+.dues-loading__cards span { min-height: 92px; }
+.dues-loading__panel { min-height: 360px; }
+@keyframes dues-skeleton-wave { to { background-position-x: -220%; } }
+@keyframes dues-fade-in { from { opacity: 0; } }
+
+@media (max-width: 1080px) {
+  .dues-summary-grid { grid-template-columns: 1fr 1fr; }
+  .dues-arrears-panel { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .dues-heading { display: grid; }
+  .dues-heading h2 { font-size: 1.55rem; }
+  .dues-privacy-chip { justify-self: start; }
+  .dues-heading__actions { justify-content: flex-start; }
+  .dues-toolbar { grid-template-columns: 1fr 1fr; }
+  .dues-toolbar__rate { grid-column: 1 / -1; border-top: 1px solid var(--line); border-left: 0; padding-top: 0.75rem; padding-left: 0; }
+  .dues-arrears-list { grid-template-columns: 1fr 1fr; }
+  .dues-list-panel__header { display: grid; }
+  .dues-list-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .dues-search { width: 100%; }
+  .dues-table,
+  .dues-table tbody { display: block; }
+  .dues-table thead { display: none; }
+  .dues-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; border-top: 1px solid #e5ece6; padding: 0.9rem; }
+  .dues-table tbody tr:first-child { border-top: 0; }
+  .dues-table td { display: grid; align-content: start; gap: 0.15rem; border: 0; padding: 0; }
+  .dues-table td::before { content: attr(data-label); color: #91a09a; font-size: 0.48rem; font-weight: 800; text-transform: uppercase; }
+  .dues-table__action { grid-column: 1 / -1; }
+  .dues-table__action::before { display: none; }
+  .dues-row-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .dues-row-action { width: 100%; }
+  .dues-table__select { grid-column: 1 / -1; width: auto; justify-content: start; text-align: left !important; }
+  .dues-bulk-bar { align-items: stretch; flex-direction: column; }
+  .dues-bulk-bar > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .dues-period-picker { grid-template-columns: 1fr 1fr; }
+  .dues-dialog-backdrop { align-items: end; padding: 0; }
+  .dues-dialog { width: 100%; max-height: 92vh; border-radius: 1.1rem 1.1rem 0 0; padding: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .dues-toolbar,
+  .dues-summary-grid,
+  .dues-form-grid { grid-template-columns: 1fr; }
+  .dues-toolbar__rate { grid-column: auto; }
+  .dues-list-tools { grid-template-columns: 1fr; }
+  .dues-list-tools > .dconnect-select { width: 100%; }
+  .dues-arrears-list { grid-template-columns: 1fr; }
+  .dues-period-picker { grid-template-columns: 1fr; }
+  .dues-dialog__actions { display: grid; grid-template-columns: 1fr; }
+  .dues-dialog__actions .dues-button--primary,
+  .dues-dialog__actions .dues-button--danger { grid-row: 1; }
+  .dues-recent-list article { grid-template-columns: auto minmax(0, 1fr); }
+  .dues-recent-list article > div:last-child { grid-column: 2; text-align: left; }
+  .dues-loading__cards { grid-template-columns: 1fr; }
+}

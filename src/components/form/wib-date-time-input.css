@@ -1,0 +1,47 @@
+.wib-date-time-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.wib-date-time-input__control {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.38rem;
+  border: 1px solid var(--wib-border, #dbe4df);
+  border-radius: 0.68rem;
+  padding: 0 0.58rem;
+  background: var(--wib-background, #fbfdfc);
+  color: var(--wib-muted, #84958e);
+}
+
+.wib-date-time-input__control:focus-within {
+  border-color: var(--wib-accent, #17726e);
+  box-shadow: 0 0 0 4px var(--wib-focus, rgba(23, 114, 110, 0.09));
+}
+
+.wib-date-time-input .wib-date-time-input__control input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font: inherit;
+}
+
+.wib-date-time-input__time { padding-right: 0.42rem; }
+.wib-date-time-input__zone { flex: 0 0 auto; color: var(--wib-accent, #17726e); font-size: 0.5rem; font-weight: 850; letter-spacing: 0.04em; }
+.wib-date-time-input__hint { grid-column: 1 / -1; color: #7c9188; font-size: 0.5rem; line-height: 1.3; }
+
+@media (max-width: 480px) {
+  .wib-date-time-input { grid-template-columns: 1fr 1fr; }
+  .wib-date-time-input__hint { font-size: 0.48rem; }
+}

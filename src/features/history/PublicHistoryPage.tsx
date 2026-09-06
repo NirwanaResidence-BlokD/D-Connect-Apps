@@ -1,0 +1,18 @@
+import { ArrowRight, Compass, Flag, Leaf, MapPin, RefreshCw, Route } from 'lucide-react'
+import { Reveal } from '../../components/public/Reveal'
+import { PublicPageHero } from '../../components/public/PublicPageHero'
+import { PublicMediaAssetImage } from '../media/PublicMediaAssetImage'
+import { publicHistoryService } from './historyService'
+import type { PublicHistoryService } from './types'
+import { usePublicHistory } from './usePublicHistory'
+import './history-public.css'
+
+const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']
+
+export function PublicHistoryPage({ service = publicHistoryService }: { service?: PublicHistoryService }) {
+  const { story, status, error, reload } = usePublicHistory(service)
+  return <><PublicPageHero eyebrow="Tentang Blok D" title="Lingkungan dibangun oleh orang-orang yang peduli." description="D-Connect menjaga informasi hari ini sekaligus menyimpan perjalanan komunitas untuk masa depan." />
+    <section className="section history-public-intro"><div className="container history-public-intro__grid"><Reveal className="history-public-vision"><span><Compass size={18} /> Visi komunitas</span><blockquote>{story?.vision ?? 'Memuat visi Blok D...'}</blockquote>{story?.missions.length ? <div className="history-public-missions">{story.missions.map((mission,index) => <div key={`${mission}-${index}`}><b>{String(index+1).padStart(2,'0')}</b><p>{mission}</p></div>)}</div> : null}</Reveal><Reveal className="history-public-identity" delay={0.12}><div className="history-public-identity__mark"><Leaf /><Route /><MapPin /></div><span>Identitas yang terus tumbuh</span><h2>Rumah, jalan, ruang hijau, dan koneksi antarwarga.</h2><p>Setiap momen di bawah ini dikelola langsung oleh pengurus dan disajikan sebagai arsip hidup komunitas.</p></Reveal></div></section>
+    <section className="section history-public-road"><div className="container"><header className="history-public-road__heading"><span>Timeline perjalanan</span><h2>Dari lingkungan baru menjadi komunitas yang terhubung.</h2><p>Ikuti jalur Blok D dari satu penanda sejarah ke penanda berikutnya.</p></header>{status === 'loading' ? <div className="history-public-state"><span /><p>Memuat perjalanan Blok D...</p></div> : status === 'error' ? <div className="history-public-state" role="alert"><RefreshCw size={34} /><h3>Timeline belum dapat dimuat</h3><p>{error}</p><button className="button button--primary" onClick={reload} type="button">Coba lagi</button></div> : !story?.timeline.length ? <div className="history-public-state"><Flag size={38} /><h3>Timeline segera hadir</h3><p>Pengurus sedang menyiapkan momen penting perjalanan Blok D.</p></div> : <div className="history-public-timeline">{story.timeline.map((item,index) => <Reveal className={`history-road__stop ${index % 2 ? 'is-right' : 'is-left'}`} delay={Math.min(index*.05,.25)} key={item.id}><div className="history-road__marker"><span>{String(index+1).padStart(2,'0')}</span></div><article><div className="history-road__date"><b>{monthNames[item.month-1]}</b><strong>{item.year}</strong></div><div className="history-road__copy"><span>Momen {index+1}</span><h3>{item.title}</h3><p>{item.description}</p></div>{item.media ? <figure><PublicMediaAssetImage alt={item.media.altText ?? item.title} asset={item.media} fallbackSrc="/brand/d-connect-icon.webp" loading="lazy" variant="medium" /><figcaption>{item.media.caption || item.title}</figcaption></figure> : <div className="history-road__illustration"><Route /><ArrowRight /></div>}</article></Reveal>)}</div>}</div></section>
+  </>
+}

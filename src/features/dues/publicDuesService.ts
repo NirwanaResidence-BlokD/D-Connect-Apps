@@ -1,0 +1,62 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import type { Database } from '../../lib/database.types'
+import { supabase } from '../../lib/supabase'
+import { friendlyDatabaseError } from '../../lib/utils'
+
+type PublicDuesStatusRow = Database['public']['Views']['public_dues_status']['Row']
+
+export type PublicDuesStatus = {
+  houseNumber: string
+  period: string
+  wasteEligible: boolean
+  cashPaid: boolean
+  wastePaid: boolean
+}
+
+export class PublicDuesServiceError extends Error {
+  constructor(message: string, readonly code?: string) {
+    super(message)
+    this.name = 'PublicDuesServiceError'
+  }
+}
+
+function serviceError(error: { code?: string; message?: string } | null) {
+  return new PublicDuesServiceError(
+    friendlyDatabaseError(error?.message ?? error?.code, 'Data pembayaran warga gagal dimuat.', { audience: 'public' }),
+    error?.code,
+  )
+}
+
+function mapRow(row: PublicDuesStatusRow): PublicDuesStatus {
+  return {
+    houseNumber: row.house_number ?? '',
+    period: row.period ?? '',
+    wasteEligible: Boolean(row.waste_eligible),
+    cashPaid: Boolean(row.cash_paid),
+    wastePaid: Boolean(row.waste_paid),
+  }
+}
+
+export function createPublicDuesService(client: SupabaseClient<Database> | null = supabase) {
+  return {
+    async list(): Promise<PublicDuesStatus[]> {
+      if (!client) {
+        throw new PublicDuesServiceError(
+          'Data pembayaran warga belum dapat dimuat. Silakan coba kembali beberapa saat lagi.',
+          'SUPABASE_NOT_CONFIGURED',
+        )
+      }
+
+      const { data, error } = await client
+        .from('public_dues_status')
+        .select('house_number,period,waste_eligible,cash_paid,waste_paid')
+
+      if (error) throw serviceError(error)
+      return ((data ?? []) as unknown as PublicDuesStatusRow[])
+        .map(mapRow)
+        .sort((left, right) => left.houseNumber.localeCompare(right.houseNumber, 'id', { numeric: true }))
+    },
+  }
+}
+
+export const publicDuesService = createPublicDuesService()

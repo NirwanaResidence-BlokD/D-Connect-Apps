@@ -1,0 +1,13 @@
+# D-Connect
+
+D-Connect adalah platform komunitas digital resmi untuk warga Blok D Nirwana Residence.
+
+- [Homepage](/)
+- [Transparansi Dana](/transparansi-dana)
+- [Agenda Warga](/agenda)
+- [Aspirasi Warga](/aspirasi)
+- [Info Warga](/pengumuman)
+- [Galeri Warga](/galeri)
+- [Tentang Blok D](/tentang)
+- [Kebijakan Privasi](/kebijakan-privasi)
+- [Ketentuan Penggunaan](/ketentuan-penggunaan)

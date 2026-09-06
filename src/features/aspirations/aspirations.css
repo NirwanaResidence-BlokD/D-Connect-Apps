@@ -1,0 +1,43 @@
+.aspiration-form-intro { margin: -0.4rem 0 1rem; color: var(--muted); font-size: 0.68rem; line-height: 1.6; }
+.aspiration-honeypot { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.aspiration-form-card button:disabled { cursor: not-allowed; opacity: 0.55; }
+.aspiration-form-card select { width: 100%; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.72rem 0.75rem; background: #fbfcfa; color: var(--ink); font: inherit; font-size: 0.68rem; }
+.aspiration-form-card select:focus, .aspiration-form-card textarea:focus { outline: 2px solid #b9d5bd; outline-offset: 1px; }
+.aspiration-form-card select:disabled { cursor: not-allowed; opacity: 0.55; }
+.aspiration-photo-button { cursor: pointer; }.aspiration-photo-button input { display: none; }.aspiration-photo-preview { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .65rem; border-radius: .65rem; padding: .55rem .65rem; background: var(--green-50); color: var(--green-800); font-size: .62rem; }.aspiration-photo-preview span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.aspiration-photo-preview button { border: 0; background: transparent; color: #9b3d31; font: inherit; font-weight: 800; }.public-aspiration-attachment { width: min(520px,100%); max-height: 380px; margin-top: .8rem; border-radius: .85rem; object-fit: cover; background: #edf3ee; }
+.aspiration-privacy-note { display: flex; align-items: flex-start; gap: 0.45rem; margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 0.9rem; color: var(--muted); font-size: 0.59rem; line-height: 1.55; }
+.aspiration-privacy-note svg { flex: 0 0 auto; color: var(--green-600); }
+.aspiration-feed-toolbar { display: flex; justify-content: space-between; gap: 1rem; }
+.aspiration-feed-toolbar > div:first-child > span { color: var(--green-600); font-size: 0.58rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+.aspiration-filters { display: flex; gap: 0.6rem; }
+.aspiration-filters label { display: grid; gap: 0.2rem; }
+.aspiration-filters label > span { color: var(--muted); font-size: 0.55rem; font-weight: 800; }
+.aspiration-alert { display: flex; align-items: center; gap: 0.55rem; border: 1px solid #eccfc4; border-radius: 0.9rem; padding: 0.75rem; background: #fff8f5; color: #8d3f28; font-size: 0.66rem; font-weight: 700; }
+.aspiration-alert span { flex: 1; }
+.aspiration-alert button { display: inline-flex; align-items: center; gap: 0.3rem; border: 0; background: transparent; color: inherit; font: inherit; }
+.aspiration-feed-state { display: grid; min-height: 220px; place-items: center; align-content: center; gap: 0.55rem; border: 1px dashed var(--line); border-radius: 1.1rem; padding: 2rem; color: var(--muted); text-align: center; }
+.aspiration-feed-state h3, .aspiration-feed-state p { margin: 0; }
+.aspiration-spinner { width: 28px; height: 28px; border: 3px solid #dceade; border-top-color: var(--green-600); border-radius: 50%; animation: aspiration-spin 0.8s linear infinite; }
+.vote-column button.is-selected { background: var(--green-700); color: white; }
+.vote-column button:disabled { cursor: wait; opacity: 0.55; }
+.aspiration-card-content { min-width: 0; }
+.aspiration-card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.aspiration-card-meta small { color: var(--muted); }
+.status-pill--completed { border-color: #cfe5ca; background: var(--green-50); color: var(--green-700); }
+.status-pill--closed { border-color: #ddd9ce; background: #f5f3ec; color: #645f53; }
+.aspiration-card-content blockquote { margin: 0.9rem 0 0; border-left: 3px solid var(--green-500); border-radius: 0 0.75rem 0.75rem 0; padding: 0.8rem 0.9rem; background: var(--green-50); color: #314a40; }
+.aspiration-card-content blockquote strong { display: flex; align-items: center; gap: 0.4rem; font-size: 0.64rem; }
+.aspiration-card-content blockquote p { margin: 0.45rem 0 0; font-size: 0.72rem; }
+
+@keyframes aspiration-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 760px) {
+  .aspiration-feed-toolbar { align-items: stretch; flex-direction: column; }
+  .aspiration-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .aspiration-filters select { width: 100%; }
+  .public-aspiration-card { grid-template-columns: 42px 1fr; gap: 0.75rem; padding: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aspiration-spinner { animation: none; }
+}
