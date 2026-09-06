@@ -205,6 +205,7 @@ export async function resolveMeta(pathname: string, runtime: EdgeRuntime | null)
 
   const staticMeta: Array<[RegExp, Meta]> = [
     [/^\/$/, { title: 'D-Connect | Warga Blok D Nirwana Residence', description: 'Pusat informasi, transparansi dana, agenda, aspirasi, dan dokumentasi warga Blok D Nirwana Residence.', keywords: 'D-Connect, Blok D Nirwana Residence, informasi warga, agenda warga, transparansi dana, aspirasi warga' }],
+    [/^\/data-warga/, { title: 'Data Warga | D-Connect', description: 'Lihat rekap pembayaran kas dan iuran sampah warga Blok D berdasarkan periode yang dipilih.', keywords: 'data warga Blok D, pembayaran kas warga, iuran sampah, Nirwana Residence' }],
     [/^\/transparansi-dana/, { title: 'Transparansi Dana | D-Connect', description: 'Pantau pemasukan, pengeluaran, dan saldo dana kegiatan Blok D secara transparan.', keywords: 'transparansi dana Blok D, laporan kas warga, dana kegiatan, iuran warga' }],
     [/^\/agenda/, { title: 'Agenda Warga | D-Connect', description: 'Lihat agenda mendatang, notulen publik, dan arsip kegiatan warga Blok D.', keywords: 'agenda warga Blok D, kegiatan Nirwana Residence, jadwal warga' }],
     [/^\/aspirasi/, { title: 'Aspirasi Warga | D-Connect', description: 'Sampaikan aspirasi lingkungan dan bantu pengurus memahami kebutuhan warga Blok D.', keywords: 'aspirasi warga Blok D, laporan lingkungan, saran warga, pengaduan warga' }],
