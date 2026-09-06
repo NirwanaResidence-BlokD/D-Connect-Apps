@@ -170,6 +170,27 @@ describe('AuthProvider access lifecycle', () => {
     expect(supabaseMocks.rpc).toHaveBeenCalledTimes(4)
   })
 
+  it('does not flash access loading when the same user refreshes its token', async () => {
+    await renderProvider()
+
+    const authStateListener = supabaseMocks.onAuthStateChange.mock.calls[0]?.[0] as (
+      event: string,
+      nextSession: Session | null,
+    ) => void
+    expect(authStateListener).toBeTypeOf('function')
+    expect(screen.getByTestId('access-loading')).toHaveTextContent('false')
+
+    const refreshedSession = { ...session(), access_token: 'refreshed-access-token' }
+    act(() => authStateListener('TOKEN_REFRESHED', refreshedSession))
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0)
+    })
+
+    expect(screen.getByTestId('access-loading')).toHaveTextContent('false')
+    expect(screen.getByTestId('active')).toHaveTextContent('true')
+    expect(supabaseMocks.rpc).toHaveBeenCalledTimes(1)
+  })
+
   it('removes access listeners and polling, and tolerates an in-flight refresh after unmount', async () => {
     const { unmount } = await renderProvider()
     const lateRefresh = deferred<typeof activeAccess>()

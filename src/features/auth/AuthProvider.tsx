@@ -68,7 +68,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isDemo, setIsDemo] = useState(
     import.meta.env.DEV && sessionStorage.getItem(DEMO_SESSION_KEY) === 'active',
   )
+  const authenticatedUserId = session?.user.id ?? null
   const mountedRef = useRef(true)
+  // Keep the last auth session available synchronously for auth events. Supabase
+  // emits token refresh events with a new session object for the same user.
+  const sessionRef = useRef<Session | null>(null)
   const accessIdentityRef = useRef<string | null>(null)
   const accessRefreshRequestRef = useRef<AccessRefreshRequest | null>(null)
 
@@ -76,6 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     mountedRef.current = true
     return () => {
       mountedRef.current = false
+      sessionRef.current = null
       accessIdentityRef.current = null
       accessRefreshRequestRef.current = null
     }
@@ -91,6 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem(SESSION_STARTED_KEY)
     sessionStorage.removeItem(DEMO_SESSION_KEY)
     setSession(null)
+    sessionRef.current = null
     setIsDemo(false)
     setRoles([])
     setPermissions([])
@@ -111,6 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let active = true
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
+      sessionRef.current = data.session
       accessIdentityRef.current = data.session?.user.id ?? null
       if (data.session) ensureSessionStart(data.session)
       if (data.session && !sessionExpired()) {
@@ -122,10 +129,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
 
     const { data: subscription } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      const previousUserId = sessionRef.current?.user.id ?? null
+      const nextUserId = nextSession?.user.id ?? null
+      const userChanged = previousUserId !== nextUserId
+
+      sessionRef.current = nextSession
       accessIdentityRef.current = nextSession?.user.id ?? null
       if (!nextSession) accessRefreshRequestRef.current = null
       if (nextSession) ensureSessionStart(nextSession)
-      setAccessLoading(Boolean(nextSession))
+      // Token refreshes happen when a tab becomes active again. They must not
+      // unmount the current dashboard page or discard an unfinished form.
+      if (userChanged) setAccessLoading(Boolean(nextSession))
+      else if (!nextSession) setAccessLoading(false)
       setSession(nextSession)
       setLoading(false)
     })
@@ -145,9 +160,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [isDemo, session, signOut])
 
   const runAccessRefresh = useCallback((foreground: boolean) => {
-    if (isDemo || !session || !supabase) return Promise.resolve()
+    if (isDemo || !authenticatedUserId || !supabase) return Promise.resolve()
 
-    const userId = session.user.id
+    const userId = authenticatedUserId
     const currentRequest = accessRefreshRequestRef.current
     if (currentRequest?.userId === userId) {
       if (foreground && !currentRequest.foregroundRequested) {
@@ -207,7 +222,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
     accessRefreshRequestRef.current = request
     return request.promise
-  }, [isDemo, session])
+  }, [authenticatedUserId, isDemo])
 
   const refreshAccess = useCallback(() => runAccessRefresh(true), [runAccessRefresh])
 
@@ -217,7 +232,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [refreshAccess])
 
   useEffect(() => {
-    if (isDemo || !session || !supabase) return
+    if (isDemo || !authenticatedUserId || !supabase) return
 
     const refreshWhenVisible = () => {
       if (document.visibilityState === 'visible') void runAccessRefresh(false)
@@ -231,7 +246,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('focus', refreshWhenVisible)
       document.removeEventListener('visibilitychange', refreshWhenVisible)
     }
-  }, [isDemo, runAccessRefresh, session])
+  }, [authenticatedUserId, isDemo, runAccessRefresh])
 
   const signIn = useCallback(async (email: string, password: string) => {
     if (!supabase) return { error: 'Supabase belum dikonfigurasi.' }
