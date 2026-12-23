@@ -90,7 +90,12 @@ export function usePublicAspirations(service: PublicAspirationsService = publicA
     setError(null)
     try {
       await service.submit({ houseNumber, content, honeypot, attachmentFile, anonymousToken: getAnonymousDeviceToken() })
-      await load(true)
+      if (filter === 'all' && sort === 'latest') {
+        await load(true)
+      } else {
+        setFilter('all')
+        setSort('latest')
+      }
       return true
     } catch (submitError) {
       setError(message(submitError))
@@ -98,7 +103,7 @@ export function usePublicAspirations(service: PublicAspirationsService = publicA
     } finally {
       setSubmitting(false)
     }
-  }, [load, service])
+  }, [filter, load, service, sort])
 
   const vote = useCallback(async (aspirationId: string, value: -1 | 1) => {
     setWorkingId(aspirationId)

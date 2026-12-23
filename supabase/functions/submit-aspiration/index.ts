@@ -278,8 +278,11 @@ Deno.serve(async (request) => {
     })
     if (reservationError || !reservation) throw reservationError ?? new Error('Reservasi upload gagal.')
     const reservationResult = reservation as ReservationResult
-    if (reservationResult.status === 'completed' && reservationResult.aspiration_id) {
-      return respond(origin, 200, { id: reservationResult.aspiration_id })
+    if (reservationResult.status === 'completed') {
+      return respond(origin, 409, {
+        code: 'DAILY_LIMIT',
+        error: 'Perangkat ini sudah mengirim aspirasi hari ini. Silakan kembali besok.',
+      })
     }
     if (reservationResult.status !== 'reserved' || !reservationResult.reservation_id) {
       throw new Error('Reservasi upload tidak valid.')

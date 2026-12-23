@@ -56,7 +56,7 @@ export function DataWargaPage() {
     <>
       <PublicPageHero
         eyebrow="Data Warga"
-        title="Cek pembayaran Kas dan Sampah"
+        title="Cek pembayaran kas warga Blok D"
         description="Pilih bulan untuk melihat status pembayaran rumah di Blok D. Nama warga dan data pribadi tetap terlindungi."
       />
       <section className="section page-content-section public-dues-page">

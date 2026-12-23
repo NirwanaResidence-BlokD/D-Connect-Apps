@@ -121,6 +121,13 @@ export const publicAspirationsService: PublicAspirationsService = {
     const result = await database.functions.invoke('submit-aspiration', { body })
     const response = result.data as { id?: string; error?: string } | null
     if (result.error) {
+      const context = result.error.context
+      if (context instanceof Response && context.status === 409) {
+        const detail = await context.json().catch(() => null)
+        if (detail?.code === 'DAILY_LIMIT') {
+          throw new Error('Perangkat ini sudah mengirim aspirasi hari ini. Aspirasi baru belum terkirim. Silakan kembali besok.')
+        }
+      }
       throw new Error(friendlyDatabaseError(
         response?.error,
         'Aspirasi gagal dikirim. Silakan coba kembali.',

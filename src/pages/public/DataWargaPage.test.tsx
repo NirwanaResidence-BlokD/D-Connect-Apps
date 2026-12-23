@@ -29,6 +29,7 @@ describe('DataWargaPage', () => {
   it('shows only house numbers and both monthly payment statuses', () => {
     render(<MemoryRouter><DataWargaPage /></MemoryRouter>)
 
+    expect(screen.getByRole('heading', { name: 'Cek pembayaran kas warga Blok D' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'September 2026' })).toBeInTheDocument()
     const table = screen.getByRole('table')
     expect(within(table).getByRole('rowheader', { name: 'D1' })).toBeInTheDocument()
