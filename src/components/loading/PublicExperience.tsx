@@ -1,3 +1,4 @@
+import { PublicPageBoundary } from './PublicPageBoundary'
 import { WifiOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
@@ -41,7 +42,7 @@ export function PublicExperience() {
 
   useEffect(() => {
     if (location.hash) {
-      requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView())
+      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView())
       return
     }
     window.scrollTo(0, 0)
@@ -69,7 +70,7 @@ export function PublicExperience() {
         className={ready ? 'public-app public-app--ready' : 'public-app'}
         inert={!ready}
       >
-        <Outlet />
+        <PublicPageBoundary><Outlet /></PublicPageBoundary>
       </div>
     </>
   )
