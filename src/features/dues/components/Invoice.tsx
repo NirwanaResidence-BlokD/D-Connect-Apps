@@ -62,7 +62,7 @@ export function Invoice({item, onClose, demo=false}: {item:Receipt; onClose:()=>
       </div>
       <article className="kas-paper">
         <header>
-          <div><img src="/brand/d-connect-icon.webp" alt="" width="52" height="52"/><div><strong>D-Connect</strong><small>Nirwana Residence · Blok D</small></div></div>
+          <div><img src="/brand/d-connect-icon.webp" alt="" width="52" height="52"/><div><strong>BLOK D</strong><small>Nirwana Residence · Blok D</small></div></div>
           <aside>INVOICE<small>{item.ref}</small></aside>
         </header>
         <div className="kas-hero"><span><CheckCircle2 size={16}/> Lunas</span>

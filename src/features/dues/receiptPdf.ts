@@ -21,7 +21,7 @@ export async function receiptPdf(item: Receipt, png: ArrayBuffer, demo: boolean)
     page.drawLine({start:{x:40,y},end:{x:555,y},thickness:.7,color:rgb(.82,.89,.86)})
   }
   page.drawImage(logo,{x:40,y:519,width:44,height:44})
-  text('D-Connect',92,543,19,true,green)
+  text('BLOK D',92,543,19,true,green)
   text('Nirwana Residence · Blok D',92,526,10,false,muted)
   text('INVOICE',555,544,16,true,muted,true)
   text(item.ref,555,526,10,true,ink,true)
