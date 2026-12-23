@@ -53,7 +53,7 @@ const superadminOnlyPermissions = new Set([
 
 const groupLabels: Record<string, string> = {
   residents: 'Data Warga',
-  dues: 'Iuran Warga',
+  dues: 'Iuran Kas Warga',
   funds: 'Dana Kegiatan',
   agenda: 'Agenda',
   attendance: 'Absensi',

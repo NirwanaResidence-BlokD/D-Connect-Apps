@@ -52,7 +52,7 @@ const menuGroups: Array<{ label: string; items: DashboardMenuItem[] }> = [
     items: [
       { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard, end: true, permission: undefined },
       { label: 'Data Warga', to: '/dashboard/warga', icon: Users, permission: 'residents.view' },
-      { label: 'Iuran Warga', to: '/dashboard/iuran', icon: WalletCards, permission: 'dues.view' },
+      { label: 'Iuran Kas Warga', to: '/dashboard/iuran', icon: WalletCards, permission: 'dues.view' },
       { label: 'Dana Kegiatan', to: '/dashboard/dana-kegiatan', icon: CircleDollarSign, permission: 'funds.view' },
     ],
   },

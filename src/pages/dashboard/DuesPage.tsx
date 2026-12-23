@@ -1,3 +1,6 @@
+import { DuesFilters } from '../../features/dues/components/DuesFilters'
+import { Invoice } from '../../features/dues/components/Invoice'
+import { cashReceipt } from '../../features/dues/receipt'
 import { CustomSelect } from '../../components/form/CustomSelect'
 import {
   AlertCircle,
@@ -58,6 +61,7 @@ const PAGE_SIZE = 10
 export function DuesPage({ service }: { service?: DuesDataService }) {
   const { can, isDemo, roles, user } = useAuth()
   const activeService = service ?? (isDemo ? demoDuesService : duesService)
+  const [invoice, setInvoice] = useState<ReturnType<typeof cashReceipt>>(null)
   const { snapshot, loading, saving, error, notice, reload, markPaid, markPaidBulk, correctPayment, setPeriodRate, clearNotice } = useDues(activeService)
   const [period, setPeriod] = useState(currentPeriod())
   const [selectedCategoryId, setSelectedCategoryId] = useState('')
@@ -162,7 +166,7 @@ export function DuesPage({ service }: { service?: DuesDataService }) {
   return (
     <section className="dues-page">
       <header className="dues-heading">
-        <div><span>Administrasi privat</span><h2>Iuran Warga</h2><p>Catat pembayaran per rumah tanpa mengubah histori nominal periode sebelumnya.</p></div>
+        <div><span>Administrasi privat</span><h2>Iuran Kas Warga</h2><p>Catat pembayaran per rumah tanpa mengubah histori nominal periode sebelumnya.</p></div>
         <div className="dues-heading__actions">
           {canExport ? <><button className="dues-button dues-button--secondary" disabled={rows.length === 0} onClick={() => exportDuesExcel(rows, category, period)} type="button"><Download size={16} /> Excel</button><button className="dues-button dues-button--secondary" disabled={rows.length === 0} onClick={printReport} type="button"><FileText size={16} /> Cetak / PDF</button><button className="dues-button dues-button--secondary" onClick={() => setReportsOpen(true)} type="button"><ReceiptText size={16} /> Laporan lengkap</button></> : null}
           <div className="dues-privacy-chip"><ShieldCheck size={17} /><span>Data internal pengurus</span></div>
@@ -174,8 +178,13 @@ export function DuesPage({ service }: { service?: DuesDataService }) {
       {exportError ? <div className="dues-alert dues-alert--error" role="alert"><AlertCircle size={18} /><span>{exportError}</span><button aria-label="Tutup kesalahan ekspor" onClick={() => setExportError(null)} type="button"><X size={16} /></button></div> : null}
 
       <div className="dues-toolbar">
-        <label><span>Periode</span><input aria-label="Periode iuran" onChange={(event) => { setPeriod(`${event.target.value}-01`); setSelectedHouseIds([]); setBulkPaymentOpen(false); setPage(1) }} type="month" value={period.slice(0, 7)} /></label>
-        <label><span>Jenis iuran</span><CustomSelect aria-label="Jenis iuran" onChange={(event) => { setSelectedCategoryId(event.target.value); setSelectedHouseIds([]); setBulkPaymentOpen(false); setPage(1) }} value={category.id}>{snapshot.categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</CustomSelect></label>
+        <DuesFilters period={period} category={category} categories={snapshot.categories} change={(date, id) => {
+          setPeriod(date)
+          setSelectedCategoryId(id)
+          setSelectedHouseIds([])
+          setBulkPaymentOpen(false)
+          setPage(1)
+        }} />
         <div className="dues-toolbar__rate"><span>Nominal periode</span><div><strong>{rows[0] ? formatCurrency(rows[0].expectedAmount) : formatCurrency(category.defaultAmount)}</strong>{canManage ? <button onClick={() => setRateDialogOpen(true)} type="button">Atur nominal</button> : null}</div></div>
       </div>
 
@@ -215,7 +224,11 @@ export function DuesPage({ service }: { service?: DuesDataService }) {
                   <td data-label="Nominal"><strong>{formatCurrency(row.payment?.amount ?? row.expectedAmount)}</strong></td>
                   <td data-label="Status pembayaran">{row.payment ? <span className="dues-status dues-status--paid"><CheckCircle2 size={15} /> Lunas</span> : <span className="dues-status dues-status--pending"><Clock3 size={15} /> {category.type === 'monthly_cash' ? 'Belum bayar' : 'Belum tercatat'}</span>}{row.payment ? <small>{formatPaidAt(row.payment.paidAt)} · {row.payment.paymentMethod === 'cash' ? 'Cash' : 'Transfer'}</small> : null}</td>
                   {category.type === 'monthly_cash' ? <td data-label="Tunggakan">{row.arrearsMonths > 0 ? <><strong className="dues-arrears-value">{row.arrearsMonths} bulan</strong><small>{formatCurrency(row.arrearsAmount)}</small></> : <span className="dues-clear-label">Tidak ada</span>}</td> : null}
-                  <td className="dues-table__action"><div className="dues-row-actions">{category.type === 'monthly_cash' && !row.payment && buildWhatsappReminder(contacts.get(row.house.id) ?? { houseId: row.house.id, headName: row.house.houseNumber, whatsapp: null }, period) ? <a className="dues-row-action dues-row-action--whatsapp" href={buildWhatsappReminder(contacts.get(row.house.id) ?? { houseId: row.house.id, headName: row.house.houseNumber, whatsapp: null }, period) ?? undefined} rel="noreferrer" target="_blank"><MessageCircle size={14} /> WhatsApp</a> : null}{canManage ? row.payment ? <button className="dues-row-action dues-row-action--correction" onClick={() => setCorrectionRow(row)} type="button">Koreksi</button> : <button className="dues-row-action" onClick={() => setPaymentRow(row)} type="button">Tandai lunas</button> : <span className="dues-readonly-label">Lihat saja</span>}</div></td>
+                  <td className="dues-table__action"><div className="dues-row-actions">
+                    {canManage && row.payment && category.type === 'monthly_cash' && <button type="button" className="dues-row-action" onClick={() => {
+                      const receipt = row.payment && cashReceipt(snapshot, row.payment)
+                      if (receipt) setInvoice(receipt)
+                    }}>Kirim invoice</button>}{category.type === 'monthly_cash' && !row.payment && buildWhatsappReminder(contacts.get(row.house.id) ?? { houseId: row.house.id, headName: row.house.houseNumber, whatsapp: null }, period) ? <a className="dues-row-action dues-row-action--whatsapp" href={buildWhatsappReminder(contacts.get(row.house.id) ?? { houseId: row.house.id, headName: row.house.houseNumber, whatsapp: null }, period) ?? undefined} rel="noreferrer" target="_blank"><MessageCircle size={14} /> WhatsApp</a> : null}{canManage ? row.payment ? <button className="dues-row-action dues-row-action--correction" onClick={() => setCorrectionRow(row)} type="button">Koreksi</button> : <button className="dues-row-action" onClick={() => setPaymentRow(row)} type="button">Tandai lunas</button> : <span className="dues-readonly-label">Lihat saja</span>}</div></td>
                 </tr>
               ))}</tbody>
             </table>
@@ -231,6 +244,7 @@ export function DuesPage({ service }: { service?: DuesDataService }) {
 
       {!canManage ? <div className="dues-readonly-notice"><ShieldCheck size={17} /><span>Anda memiliki akses lihat. Pencatatan dan koreksi memerlukan permission <code>dues.manage</code>.</span></div> : null}
 
+      {invoice && <Invoice item={invoice} demo={isDemo} onClose={() => setInvoice(null)} />}
       {paymentRow ? <PaymentDialog category={category} onClose={() => setPaymentRow(null)} onSubmit={markPaid} row={paymentRow} saving={saving} selectedPeriod={period} snapshot={snapshot} /> : null}
       {bulkPaymentOpen && selectedRows.length > 0 ? <BulkPaymentDialog category={category} expectedAmount={selectedRows[0].expectedAmount} houseIds={selectedRows.map((row) => row.house.id)} houseNumbers={selectedRows.map((row) => row.house.houseNumber)} onClose={() => setBulkPaymentOpen(false)} onSubmit={async (input) => { const saved = await markPaidBulk(input); if (saved) setSelectedHouseIds([]); return saved }} period={period} saving={saving} /> : null}
       {correctionRow ? <CorrectionDialog category={category} onClose={() => setCorrectionRow(null)} onConfirm={() => correctPayment(correctionRow.payment?.id ?? '')} row={correctionRow} saving={saving} /> : null}

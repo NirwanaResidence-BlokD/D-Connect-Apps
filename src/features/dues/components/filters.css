@@ -1,0 +1,16 @@
+.kas-picker{position:relative;display:grid;gap:.4rem;min-width:0;font:700 13px 'Manrope Variable',sans-serif;color:#154936}
+.kas-picker>span{font-size:11px;color:#61776e}
+.kas-picker button{display:flex;align-items:center;gap:10px;width:100%;padding:0 12px;min-height:44px;border-radius:11px;cursor:pointer;color:inherit;font:inherit}
+.kas-picker>button{border:1px solid #d7e4dd;background:#f9fbf9}
+.kas-picker button svg:last-child:not(:first-child){margin-left:auto}
+.kas-picker button[aria-expanded=true],.kas-picker button:focus-visible{outline:2px solid #13975c;outline-offset:1px}
+.kas-picker [role=dialog]{position:absolute;top:calc(100% + 7px);left:0;z-index:30;border:1px solid #d9e7df;background:white;box-shadow:0 14px 38px #0b432422;border-radius:16px;padding:8px;width:100%;min-width:min(240px,80vw)}
+.kas-picker:first-child [role=dialog]{max-width:330px}
+.kas-picker button:hover{background:#edf6ef}
+.kas-picker button[aria-pressed=true]{background:#e2f5e1;color:#03623b}
+.kas-year,.kas-months{display:grid;align-items:center;text-align:center;grid-template-columns:repeat(3,1fr);gap:4px}
+.kas-year button,.kas-months button,.kas-months+button{justify-content:center}
+.kas-year{font-size:16px;grid-template-columns:44px 1fr 44px}
+.kas-months{margin:6px 0;border-block:1px solid #e3eee8;padding-block:6px}
+.kas-months button[aria-pressed=true]{background:#075b3a;color:white}
+.kas-months+button{color:#087347}

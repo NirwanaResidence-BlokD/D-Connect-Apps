@@ -45,7 +45,7 @@ function activityText(action: string, module: string) {
         : normalized === 'restore'
           ? 'memulihkan'
           : 'memperbarui'
-  const labels: Record<string, string> = { residents: 'Data Warga', dues: 'Iuran Warga', funds: 'Dana Kegiatan', agenda: 'Agenda', attendance: 'Absensi', minutes: 'Notulen', aspiration: 'Aspirasi', aspirations: 'Aspirasi', announcements: 'Pengumuman', gallery: 'Galeri', media: 'Media', history: 'Sejarah', access: 'hak akses', users: 'akun', roles: 'peran', permissions: 'hak akses', role_permissions: 'hak akses peran', user_roles: 'peran pengguna' }
+  const labels: Record<string, string> = { residents: 'Data Warga', dues: 'Iuran Kas Warga', funds: 'Dana Kegiatan', agenda: 'Agenda', attendance: 'Absensi', minutes: 'Notulen', aspiration: 'Aspirasi', aspirations: 'Aspirasi', announcements: 'Pengumuman', gallery: 'Galeri', media: 'Media', history: 'Sejarah', access: 'hak akses', users: 'akun', roles: 'peran', permissions: 'hak akses', role_permissions: 'hak akses peran', user_roles: 'peran pengguna' }
   return `${verb} ${labels[module] ?? module}`
 }
 

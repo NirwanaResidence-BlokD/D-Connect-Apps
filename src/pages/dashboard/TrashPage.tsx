@@ -22,7 +22,7 @@ const permanentDeleteConfirmation = 'HAPUS PERMANEN'
 
 const moduleLabels: Record<string, string> = {
   residents: 'Data Warga',
-  dues: 'Iuran Warga',
+  dues: 'Iuran Kas Warga',
   funds: 'Dana Kegiatan',
   agenda: 'Agenda',
   minutes: 'Notulen',

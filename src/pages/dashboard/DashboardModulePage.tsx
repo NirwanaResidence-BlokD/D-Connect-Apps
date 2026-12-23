@@ -2,7 +2,7 @@ import { Construction, Database, Plus, ShieldCheck } from 'lucide-react'
 
 const labels: Record<string, { title: string; description: string }> = {
   warga: { title: 'Data Warga', description: 'Kelola rumah, kepala keluarga aktif, kontak, dan histori penghuni secara privat.' },
-  iuran: { title: 'Iuran Warga', description: 'Catat Kas Bulanan dan Sampah per periode tanpa mengubah histori nominal.' },
+  iuran: { title: 'Iuran Kas Warga', description: 'Catat Kas Bulanan dan Sampah per periode tanpa mengubah histori nominal.' },
   'dana-kegiatan': { title: 'Dana Kegiatan', description: 'Kelola kantong dana publik, transaksi, serta bukti pengeluaran.' },
   agenda: { title: 'Agenda', description: 'Buat agenda, status otomatis, notulen, dan dokumentasi kegiatan.' },
   absensi: { title: 'Absensi', description: 'Kelola kehadiran manual per rumah dan validasi QR prototype.' },

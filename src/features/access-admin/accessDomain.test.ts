@@ -82,7 +82,7 @@ describe('accessDomain', () => {
       permissionKeys: group.permissions.map((permission) => permission.key),
     }))).toEqual([
       { key: 'residents', label: 'Data Warga', permissionKeys: ['residents.view'] },
-      { key: 'dues', label: 'Iuran Warga', permissionKeys: ['dues.manage'] },
+      { key: 'dues', label: 'Iuran Kas Warga', permissionKeys: ['dues.manage'] },
     ])
 
     const changes = permissionChangeSummary(

@@ -65,7 +65,7 @@ describe('DuesPage', () => {
 
     render(<DuesPage service={service} />)
 
-    expect(await screen.findByRole('combobox', { name: 'Jenis iuran' })).toHaveValue('cash')
+    expect(await screen.findByRole('button', { name: 'Jenis iuran' })).toHaveTextContent('Kas Bulanan')
     expect(screen.getByText('Tunggakan Kas Bulanan')).toBeInTheDocument()
   })
 
