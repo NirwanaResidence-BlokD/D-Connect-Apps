@@ -153,6 +153,7 @@ export function SystemSettingsPage({ service }: { service?: SystemSettingsDataSe
       {contactError ? <div className="settings-alert settings-alert--error" role="alert"><AlertCircle size={18} /><span>{contactError}</span><button aria-label="Tutup pesan kesalahan" onClick={() => setContactError(null)} type="button"><X size={16} /></button></div> : null}
       {validationErrors.length ? <div className="settings-validation" role="alert"><strong>Periksa kembali pengaturan:</strong><ul>{validationErrors.map((item) => <li key={item}>{item}</li>)}</ul></div> : null}
 
+      {canManageDues && can('dues.view') && <CombinedSettings demo={isDemo} />}
       <div className="settings-system-grid">
         <div className="settings-system-main">
           <article className="settings-card">
@@ -197,7 +198,7 @@ export function SystemSettingsPage({ service }: { service?: SystemSettingsDataSe
         </div>
 
         <aside className="settings-system-aside">
-          {canManageDues && can('dues.view') && <CombinedSettings demo={isDemo} />}
+
           <article className="settings-card settings-dues-card"><header><span className="settings-card__icon"><Settings2 size={20} /></span><div><h2>Nominal Iuran Bawaan</h2><p>Tarif lama sebelum Januari 2027.</p></div></header><label><span>Kas Bulanan</span><input disabled={!canManageDues} min="0" onChange={(event) => setEditor({ ...editor, defaultMonthlyCash: Number(event.target.value) })} type="number" value={editor.defaultMonthlyCash} /><small>{formatRupiah(editor.defaultMonthlyCash)}</small></label><label><span>Iuran Sampah</span><input disabled={!canManageDues} min="0" onChange={(event) => setEditor({ ...editor, defaultWasteFee: Number(event.target.value) })} type="number" value={editor.defaultWasteFee} /><small>{formatRupiah(editor.defaultWasteFee)}</small></label>{!canManageDues ? <p className="settings-inline-warning"><ShieldCheck size={15} /> Anda tidak memiliki hak untuk mengubah nominal iuran.</p> : null}</article>
 
           <article className={editor.maintenanceMode ? 'settings-card settings-maintenance-card is-active' : 'settings-card settings-maintenance-card'}><header><span className="settings-card__icon"><Wrench size={20} /></span><div><h2>Mode Pemeliharaan</h2><p>Hanya area publik yang ditutup. Login dan dashboard tetap dapat diakses.</p></div></header><label className="settings-maintenance-toggle"><input checked={editor.maintenanceMode} disabled={!canManageMaintenance} onChange={(event) => setEditor({ ...editor, maintenanceMode: event.target.checked })} type="checkbox" /><span><b>{editor.maintenanceMode ? 'Pemeliharaan aktif' : 'Website publik aktif'}</b><small>{editor.maintenanceMode ? 'Warga akan melihat halaman pemeliharaan.' : 'Website publik dapat diakses normal.'}</small></span></label>{editor.maintenanceMode ? <div className="settings-maintenance-warning"><AlertTriangle size={17} /> Pastikan pekerjaan selesai sebelum menonaktifkannya.</div> : null}{!canManageMaintenance ? <p className="settings-inline-warning"><ShieldCheck size={15} /> Hanya Superadmin yang dapat mengubah pilihan ini.</p> : null}</article>
