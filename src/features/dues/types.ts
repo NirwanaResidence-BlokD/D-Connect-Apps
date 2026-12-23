@@ -44,6 +44,7 @@ export type DuesPayment = {
 }
 
 export type DuesSnapshot = {
+  combinedExemptIds?: string[]
   categories: DuesCategory[]
   rates: DuesPeriodRate[]
   houses: DuesHouse[]
@@ -53,6 +54,8 @@ export type DuesSnapshot = {
 
 export type DuesHouseRow = {
   house: DuesHouse
+  wasteAdvance?: number
+  restriction?: string
   expectedAmount: number
   payment: DuesPayment | null
   arrearsMonths: number
@@ -95,6 +98,7 @@ export type DuesRateInput = {
 }
 
 export type DuesDataService = {
+  startCombined?: (amount: number, exemptIds: string[]) => Promise<void>
   loadSnapshot: () => Promise<DuesSnapshot>
   markPaid: (input: DuesPaymentBatchInput) => Promise<void>
   markPaidBulk: (input: DuesBulkPaymentInput) => Promise<void>

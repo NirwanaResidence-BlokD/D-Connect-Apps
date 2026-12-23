@@ -1,5 +1,5 @@
 import type { DuesSnapshot } from './types'
-import { buildDuesRows, formatPaidAt, formatPeriod } from './duesDomain'
+import { rowAmount, buildDuesRows, formatPaidAt, formatPeriod } from './duesDomain'
 import { formatWibDateTime } from '../../lib/utils'
 
 export type DuesReportType =
@@ -31,12 +31,12 @@ function monthlyReport(snapshot: DuesSnapshot, categoryType: 'monthly_cash' | 'w
   const category = snapshot.categories.find((item) => item.type === categoryType)
   if (!category) throw new Error('Kategori laporan belum tersedia.')
   const rows = buildDuesRows(snapshot, category, period)
-    .filter((row) => !unpaidOnly || !row.payment)
+    .filter((row) => !unpaidOnly || (!row.payment && !row.restriction))
     .map((row) => [
       row.house.houseNumber,
       formatPeriod(period),
-      row.payment?.amount ?? row.expectedAmount,
-      row.payment ? 'Lunas' : categoryType === 'monthly_cash' ? 'Belum Bayar' : 'Belum Tercatat',
+      rowAmount(row),
+      row.restriction ? (row.payment ? 'Pembayaran di muka' : row.restriction) : row.payment ? 'Lunas' : categoryType === 'monthly_cash' ? 'Belum Bayar' : 'Belum Tercatat',
       row.payment ? formatPaidAt(row.payment.paidAt) : '',
       row.payment ? paymentMethod(row.payment.paymentMethod) : '',
       ...(categoryType === 'monthly_cash' ? [row.arrearsMonths, row.arrearsAmount] : []),

@@ -26,7 +26,7 @@ describe('public dues service', () => {
       { houseNumber: 'D10', period: '2026-09-01', wasteEligible: true, cashPaid: false, wastePaid: true, cashTotal: 30000, wasteTotal: 25000 },
     ])
     expect(from).toHaveBeenCalledWith('public_dues_status')
-    expect(select).toHaveBeenCalledWith('house_number,period,waste_eligible,cash_paid,waste_paid,cash_total,waste_total')
+    expect(select).toHaveBeenCalledWith('house_number,period,waste_eligible,cash_paid,waste_paid,cash_total,waste_total,cash_policy')
   })
 
   it('returns a safe public error when Supabase is unavailable', async () => {

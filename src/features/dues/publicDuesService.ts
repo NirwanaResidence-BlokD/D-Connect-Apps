@@ -6,6 +6,7 @@ import { friendlyDatabaseError } from '../../lib/utils'
 type PublicDuesStatusRow = Database['public']['Views']['public_dues_status']['Row']
 
 export type PublicDuesStatus = {
+  policy?: string
   houseNumber: string
   period: string
   wasteEligible: boolean
@@ -31,6 +32,7 @@ function serviceError(error: { code?: string; message?: string } | null) {
 
 function mapRow(row: PublicDuesStatusRow): PublicDuesStatus {
   return {
+    ...(row.cash_policy ? {policy:row.cash_policy} : {}),
     houseNumber: row.house_number ?? '',
     period: row.period ?? '',
     wasteEligible: Boolean(row.waste_eligible),
@@ -53,7 +55,7 @@ export function createPublicDuesService(client: SupabaseClient<Database> | null 
 
       const { data, error } = await client
         .from('public_dues_status')
-        .select('house_number,period,waste_eligible,cash_paid,waste_paid,cash_total,waste_total')
+        .select('house_number,period,waste_eligible,cash_paid,waste_paid,cash_total,waste_total,cash_policy')
 
       if (error) throw serviceError(error)
       return ((data ?? []) as unknown as PublicDuesStatusRow[])

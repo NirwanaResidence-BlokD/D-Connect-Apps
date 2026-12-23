@@ -108,9 +108,16 @@ function mapContact(row: DirectoryRow): DuesResidentContact {
 }
 
 export const duesService: DuesDataService = {
+  async startCombined(amount, exemptIds) {
+    const {error} = await getClient().rpc('start_combined_dues', {
+      p_amount: amount, p_exempt: exemptIds, p_accept_advances: true,
+    })
+    if (error) throw new Error(error.message)
+  },
+
   async loadSnapshot() {
     const client = getClient()
-    const [categoryResult, rateResult, directoryResult, paymentResult] = await Promise.all([
+    const [categoryResult, rateResult, directoryResult, paymentResult, policy] = await Promise.all([
       client
         .from('dues_categories')
         .select('id,type,name,default_amount,active_from,is_active')
@@ -129,6 +136,7 @@ export const duesService: DuesDataService = {
         .select('id,house_id,category_id,period,amount,paid_at,payment_method,note,batch_id')
         .is('deleted_at', null)
         .order('paid_at', { ascending: false }),
+      client.rpc('combined_dues_exemptions'),
     ])
 
     if (categoryResult.error) throw new Error(errorMessage(categoryResult.error, 'Kategori iuran gagal dimuat'))
@@ -136,8 +144,10 @@ export const duesService: DuesDataService = {
     if (directoryResult.error) throw new Error(errorMessage(directoryResult.error, 'Direktori rumah iuran gagal dimuat'))
     if (paymentResult.error) throw new Error(errorMessage(paymentResult.error, 'Pembayaran iuran gagal dimuat'))
 
+    if (policy.error) throw new Error('Pengaturan kas gabungan gagal dimuat.')
     const directory = directoryResult.data as DirectoryRow[]
     return {
+      combinedExemptIds: policy.data ?? undefined,
       categories: (categoryResult.data as CategoryRow[]).map(mapCategory),
       rates: (rateResult.data as RateRow[]).map(mapRate),
       houses: directory.map(mapHouse),

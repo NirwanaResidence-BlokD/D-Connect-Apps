@@ -2037,6 +2037,7 @@ export type Database = {
       }
       public_dues_status: {
         Row: {
+          cash_policy: string | null
           cash_paid: boolean | null
           cash_total: number | null
           house_number: string | null
@@ -2339,6 +2340,8 @@ export type Database = {
           module: string
         }[]
       }
+      combined_dues_exemptions: { Args: never; Returns: string[] | null }
+      start_combined_dues: { Args: {p_amount:number; p_exempt:string[]; p_accept_advances:boolean}; Returns: undefined }
       list_dues_house_directory: {
         Args: never
         Returns: {

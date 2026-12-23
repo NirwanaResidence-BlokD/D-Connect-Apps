@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { currentPeriod } from '../../features/dues/duesDomain'
 import type { DuesDataService, DuesSnapshot } from '../../features/dues/types'
 import { DuesPage } from './DuesPage'
@@ -41,7 +41,11 @@ function createFixture() {
 }
 
 describe('DuesPage', () => {
+  afterEach(() => { vi.useRealTimers() })
   beforeEach(() => {
+    // Exercise a two-month window that does not cross the tariff cutover.
+    vi.useFakeTimers({toFake:['Date']})
+    vi.setSystemTime(new Date('2026-11-15T08:00:00Z'))
     authState.permissions = ['dues.manage', 'dues.export']
   })
 

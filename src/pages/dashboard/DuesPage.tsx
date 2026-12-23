@@ -30,6 +30,7 @@ import { RateDialog } from '../../features/dues/components/RateDialog'
 import { demoDuesService } from '../../features/dues/duesDemoService'
 import {
   buildDuesRows,
+  combinedFrom, getApplicableRate, rowAmount,
   currentPeriod,
   formatCurrency,
   formatPaidAt,
@@ -78,9 +79,12 @@ export function DuesPage({ service }: { service?: DuesDataService }) {
   const selectAllRef = useRef<HTMLInputElement>(null)
   const canManage = can('dues.manage')
   const canExport = can('dues.export')
-  const category = snapshot.categories.find((item) => item.id === selectedCategoryId)
+  const combined = period >= combinedFrom
+  const pending = combined && !snapshot.combinedExemptIds
+  const choices = snapshot.categories.filter(c=>!combined || c.type==='monthly_cash')
+  const category = choices.find((item) => item.id === selectedCategoryId)
     ?? snapshot.categories.find((item) => item.type === 'monthly_cash')
-    ?? snapshot.categories[0]
+    ?? choices[0]
 
   const rows = useMemo(
     () => category ? buildDuesRows(snapshot, category, period) : [],
@@ -101,10 +105,10 @@ export function DuesPage({ service }: { service?: DuesDataService }) {
   const pageCount = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE))
   const activePage = Math.min(page, pageCount)
   const visibleRows = filteredRows.slice((activePage - 1) * PAGE_SIZE, activePage * PAGE_SIZE)
-  const visibleUnpaidIds = useMemo(() => visibleRows.filter((row) => !row.payment).map((row) => row.house.id), [visibleRows])
+  const visibleUnpaidIds = useMemo(() => visibleRows.filter((row) => !row.payment && !row.restriction).map((row) => row.house.id), [visibleRows])
   const allVisibleSelected = visibleUnpaidIds.length > 0 && visibleUnpaidIds.every((id) => selectedHouseIds.includes(id))
   const someVisibleSelected = visibleUnpaidIds.some((id) => selectedHouseIds.includes(id))
-  const selectedRows = rows.filter((row) => selectedHouseIds.includes(row.house.id) && !row.payment)
+  const selectedRows = rows.filter((row) => selectedHouseIds.includes(row.house.id) && !row.payment && !row.restriction)
   const summary = category ? summarizeDues(rows, category) : null
   const arrears = category?.type === 'monthly_cash'
     ? rows.filter((row) => row.arrearsMonths > 0).sort((left, right) => right.arrearsAmount - left.arrearsAmount)
@@ -178,26 +182,27 @@ export function DuesPage({ service }: { service?: DuesDataService }) {
       {exportError ? <div className="dues-alert dues-alert--error" role="alert"><AlertCircle size={18} /><span>{exportError}</span><button aria-label="Tutup kesalahan ekspor" onClick={() => setExportError(null)} type="button"><X size={16} /></button></div> : null}
 
       <div className="dues-toolbar">
-        <DuesFilters period={period} category={category} categories={snapshot.categories} change={(date, id) => {
+        <DuesFilters period={period} category={category} categories={choices} change={(date, id) => {
           setPeriod(date)
           setSelectedCategoryId(id)
           setSelectedHouseIds([])
           setBulkPaymentOpen(false)
           setPage(1)
         }} />
-        <div className="dues-toolbar__rate"><span>Nominal periode</span><div><strong>{rows[0] ? formatCurrency(rows[0].expectedAmount) : formatCurrency(category.defaultAmount)}</strong>{canManage ? <button onClick={() => setRateDialogOpen(true)} type="button">Atur nominal</button> : null}</div></div>
+        <div className="dues-toolbar__rate"><span>Nominal periode</span><div><strong>{pending ? 'Belum ditetapkan' : formatCurrency(getApplicableRate(category,snapshot.rates,period))}</strong>{canManage && !pending && period !== combinedFrom ? <button onClick={() => setRateDialogOpen(true)} type="button">Atur nominal</button> : null}</div></div>
       </div>
 
+      {combined && <div className="dues-readonly-notice">{pending ? 'Menunggu keputusan rapat 9 Januari 2027. Tarif dan pembebasan diatur di Pengaturan Sistem. Pembayaran di muka tetap tercatat.' : 'Kas sudah termasuk sampah. Rumah bebas iuran tidak ditagih.'}</div>}
       <div className="dues-summary-grid">
-        <article><span className="dues-summary-icon dues-summary-icon--green"><Home size={20} /></span><div><small>{category.type === 'waste' ? 'Rumah peserta' : 'Total rumah'}</small><strong>{summary?.eligibleHouses ?? 0}</strong><span>{category.type === 'waste' ? 'ikut iuran Sampah' : 'rumah aktif'}</span></div></article>
-        <article><span className="dues-summary-icon dues-summary-icon--green"><CheckCircle2 size={20} /></span><div><small>Lunas periode ini</small><strong>{summary?.paidHouses ?? 0}</strong><span>dari {summary?.eligibleHouses ?? 0} rumah</span></div></article>
-        <article><span className="dues-summary-icon dues-summary-icon--orange">{category.type === 'monthly_cash' ? <TriangleAlert size={20} /> : <Clock3 size={20} />}</span><div><small>{category.type === 'monthly_cash' ? 'Belum bayar' : 'Belum tercatat'}</small><strong>{category.type === 'monthly_cash' ? summary?.unpaidHouses ?? 0 : Math.max((summary?.eligibleHouses ?? 0) - (summary?.paidHouses ?? 0), 0)}</strong><span>{formatPeriod(period)}</span></div></article>
+        <article><span className="dues-summary-icon dues-summary-icon--green"><Home size={20} /></span><div><small>{category.type === 'waste' ? 'Rumah peserta' : 'Total rumah'}</small><strong>{rows.length}</strong><span>{category.type === 'waste' ? 'ikut iuran Sampah' : 'rumah aktif'}</span></div></article>
+        <article><span className="dues-summary-icon dues-summary-icon--green"><CheckCircle2 size={20} /></span><div><small>{pending ? 'Pembayaran di muka' : 'Lunas periode ini'}</small><strong>{pending ? rows.filter(r=>r.payment).length : summary?.paidHouses ?? 0}</strong><span>dari {pending ? rows.length : summary?.eligibleHouses ?? 0} rumah</span></div></article>
+        <article><span className="dues-summary-icon dues-summary-icon--orange">{category.type === 'monthly_cash' ? <TriangleAlert size={20} /> : <Clock3 size={20} />}</span><div><small>{category.type === 'monthly_cash' ? 'Belum bayar' : 'Belum tercatat'}</small><strong>{pending ? '—' : category.type === 'monthly_cash' ? summary?.unpaidHouses ?? 0 : Math.max((summary?.eligibleHouses ?? 0) - (summary?.paidHouses ?? 0), 0)}</strong><span>{formatPeriod(period)}</span></div></article>
         <article><span className="dues-summary-icon dues-summary-icon--orange"><Banknote size={20} /></span><div><small>Total tercatat</small><strong>{formatCurrency(summary?.recordedAmount ?? 0)}</strong><span>pada periode terpilih</span></div></article>
       </div>
 
       {category.type === 'monthly_cash' && arrears.length > 0 ? (
         <section className="dues-arrears-panel">
-          <div><span className="dues-arrears-panel__icon"><TriangleAlert size={22} /></span><div><span>Tunggakan Kas Bulanan</span><h3>{formatCurrency(summary?.arrearsAmount ?? 0)} belum tercatat</h3><p>Akumulasi sejak {formatPeriod(category.activeFrom)} sampai {formatPeriod(arrearsThroughPeriod)}.</p></div></div>
+          <div><span className="dues-arrears-panel__icon"><TriangleAlert size={22} /></span><div><span>Tunggakan Kas Bulanan</span><h3>{formatCurrency(summary?.arrearsAmount ?? 0)} belum tercatat</h3><p>{combined ? 'Sejak Januari 2027, hanya bulan yang sudah berakhir.' : `Akumulasi sejak ${formatPeriod(category.activeFrom)} sampai ${formatPeriod(arrearsThroughPeriod)}.`}</p></div></div>
           <div className="dues-arrears-list">{arrears.slice(0, 4).map((row) => <span key={row.house.id}><strong>{row.house.houseNumber}</strong><small>{row.arrearsMonths} bulan · {formatCurrency(row.arrearsAmount)}</small></span>)}</div>
         </section>
       ) : null}
@@ -218,17 +223,17 @@ export function DuesPage({ service }: { service?: DuesDataService }) {
               <thead><tr>{canManage ? <th className="dues-table__select"><input aria-label="Pilih semua rumah yang belum lunas pada halaman ini" checked={allVisibleSelected} disabled={visibleUnpaidIds.length === 0 || saving} onChange={toggleAllVisible} ref={selectAllRef} type="checkbox" /></th> : null}<th>Rumah</th><th>Status hunian</th><th>Nominal</th><th>Status pembayaran</th>{category.type === 'monthly_cash' ? <th>Tunggakan</th> : null}<th><span className="sr-only">Aksi</span></th></tr></thead>
               <tbody>{visibleRows.map((row) => (
                 <tr key={row.house.id}>
-                  {canManage ? <td className="dues-table__select" data-label="Pilih"><input aria-label={row.payment ? `${row.house.houseNumber} sudah lunas` : `Pilih rumah ${row.house.houseNumber}`} checked={selectedHouseIds.includes(row.house.id)} disabled={Boolean(row.payment) || saving} onChange={() => toggleHouse(row.house.id)} type="checkbox" /></td> : null}
+                  {canManage ? <td className="dues-table__select" data-label="Pilih"><input aria-label={row.payment ? `${row.house.houseNumber} sudah lunas` : `Pilih rumah ${row.house.houseNumber}`} checked={selectedHouseIds.includes(row.house.id)} disabled={Boolean(row.payment || row.restriction) || saving} onChange={() => toggleHouse(row.house.id)} type="checkbox" /></td> : null}
                   <td data-label="Rumah"><strong>{row.house.houseNumber}</strong></td>
                   <td data-label="Status hunian"><span>{houseStatus[row.house.status] ?? row.house.status}</span>{category.type === 'waste' ? <small>Peserta Sampah</small> : null}</td>
-                  <td data-label="Nominal"><strong>{formatCurrency(row.payment?.amount ?? row.expectedAmount)}</strong></td>
-                  <td data-label="Status pembayaran">{row.payment ? <span className="dues-status dues-status--paid"><CheckCircle2 size={15} /> Lunas</span> : <span className="dues-status dues-status--pending"><Clock3 size={15} /> {category.type === 'monthly_cash' ? 'Belum bayar' : 'Belum tercatat'}</span>}{row.payment ? <small>{formatPaidAt(row.payment.paidAt)} · {row.payment.paymentMethod === 'cash' ? 'Cash' : 'Transfer'}</small> : null}</td>
+                  <td data-label="Nominal"><strong>{pending && !row.payment ? '—' : formatCurrency(rowAmount(row))}</strong>{row.wasteAdvance ? <small>Termasuk sampah {formatCurrency(row.wasteAdvance)}</small> : null}</td>
+                  <td data-label="Status pembayaran">{row.restriction ? <span className="dues-status">{row.payment ? 'Pembayaran di muka' : row.restriction}</span> : row.payment ? <span className="dues-status dues-status--paid"><CheckCircle2 size={15} /> Lunas</span> : <span className="dues-status dues-status--pending"><Clock3 size={15} /> {category.type === 'monthly_cash' ? 'Belum bayar' : 'Belum tercatat'}</span>}{row.payment ? <small>{formatPaidAt(row.payment.paidAt)} · {row.payment.paymentMethod === 'cash' ? 'Cash' : 'Transfer'}</small> : null}</td>
                   {category.type === 'monthly_cash' ? <td data-label="Tunggakan">{row.arrearsMonths > 0 ? <><strong className="dues-arrears-value">{row.arrearsMonths} bulan</strong><small>{formatCurrency(row.arrearsAmount)}</small></> : <span className="dues-clear-label">Tidak ada</span>}</td> : null}
                   <td className="dues-table__action"><div className="dues-row-actions">
-                    {canManage && row.payment && category.type === 'monthly_cash' && <button type="button" className="dues-row-action" onClick={() => {
+                    {canManage && !row.restriction && row.payment && category.type === 'monthly_cash' && <button type="button" className="dues-row-action" onClick={() => {
                       const receipt = row.payment && cashReceipt(snapshot, row.payment)
                       if (receipt) setInvoice(receipt)
-                    }}>Kirim invoice</button>}{category.type === 'monthly_cash' && !row.payment && buildWhatsappReminder(contacts.get(row.house.id) ?? { houseId: row.house.id, headName: row.house.houseNumber, whatsapp: null }, period) ? <a className="dues-row-action dues-row-action--whatsapp" href={buildWhatsappReminder(contacts.get(row.house.id) ?? { houseId: row.house.id, headName: row.house.houseNumber, whatsapp: null }, period) ?? undefined} rel="noreferrer" target="_blank"><MessageCircle size={14} /> WhatsApp</a> : null}{canManage ? row.payment ? <button className="dues-row-action dues-row-action--correction" onClick={() => setCorrectionRow(row)} type="button">Koreksi</button> : <button className="dues-row-action" onClick={() => setPaymentRow(row)} type="button">Tandai lunas</button> : <span className="dues-readonly-label">Lihat saja</span>}</div></td>
+                    }}>Kirim invoice</button>}{!row.restriction && category.type === 'monthly_cash' && !row.payment && buildWhatsappReminder(contacts.get(row.house.id) ?? { houseId: row.house.id, headName: row.house.houseNumber, whatsapp: null }, period) ? <a className="dues-row-action dues-row-action--whatsapp" href={buildWhatsappReminder(contacts.get(row.house.id) ?? { houseId: row.house.id, headName: row.house.houseNumber, whatsapp: null }, period) ?? undefined} rel="noreferrer" target="_blank"><MessageCircle size={14} /> WhatsApp</a> : null}{row.restriction ? null : canManage ? row.payment ? <button className="dues-row-action dues-row-action--correction" disabled={Boolean(row.wasteAdvance)} title={row.wasteAdvance ? "Pembayaran gabungan lama perlu ditinjau bersama pengurus" : undefined} onClick={() => setCorrectionRow(row)} type="button">Koreksi</button> : <button className="dues-row-action" onClick={() => setPaymentRow(row)} type="button">Tandai lunas</button> : <span className="dues-readonly-label">Lihat saja</span>}</div></td>
                 </tr>
               ))}</tbody>
             </table>

@@ -1,5 +1,5 @@
 import type { DuesCategory, DuesHouseRow, DuesResidentContact } from './types'
-import { formatCurrency, formatPaidAt, formatPeriod } from './duesDomain'
+import { rowAmount, formatCurrency, formatPaidAt, formatPeriod } from './duesDomain'
 import { formatWibDateTime } from '../../lib/utils'
 
 function escapeXml(value: string) {
@@ -24,8 +24,8 @@ export function buildDuesSpreadsheetXml(rows: DuesHouseRow[], category: DuesCate
       spreadsheetCell(row.house.houseNumber),
       spreadsheetCell(row.house.status),
       spreadsheetCell(formatPeriod(period)),
-      spreadsheetCell(payment?.amount ?? row.expectedAmount, 'Number'),
-      spreadsheetCell(payment ? 'Lunas' : category.type === 'monthly_cash' ? 'Belum Bayar' : 'Belum Tercatat'),
+      spreadsheetCell(rowAmount(row), 'Number'),
+      spreadsheetCell(row.restriction ? (payment ? 'Pembayaran di muka' : row.restriction) : payment ? 'Lunas' : category.type === 'monthly_cash' ? 'Belum Bayar' : 'Belum Tercatat'),
       spreadsheetCell(payment ? formatPaidAt(payment.paidAt) : ''),
       spreadsheetCell(payment?.paymentMethod === 'cash' ? 'Cash' : payment?.paymentMethod === 'transfer' ? 'Transfer' : ''),
     ]
@@ -73,8 +73,8 @@ export function buildPrintableDuesHtml(
 ) {
   const reportRows = rows.map((row) => `<tr>
     <td>${escapeXml(row.house.houseNumber)}</td>
-    <td>${escapeXml(formatCurrency(row.payment?.amount ?? row.expectedAmount))}</td>
-    <td>${row.payment ? 'Lunas' : category.type === 'monthly_cash' ? 'Belum Bayar' : 'Belum Tercatat'}</td>
+    <td>${escapeXml(formatCurrency(rowAmount(row)))}</td>
+    <td>${row.restriction ? (row.payment ? 'Pembayaran di muka' : escapeXml(row.restriction)) : row.payment ? 'Lunas' : category.type === 'monthly_cash' ? 'Belum Bayar' : 'Belum Tercatat'}</td>
     <td>${row.payment ? escapeXml(formatPaidAt(row.payment.paidAt)) : '-'}</td>
     ${category.type === 'monthly_cash' ? `<td>${row.arrearsMonths} bulan<br><small>${escapeXml(formatCurrency(row.arrearsAmount))}</small></td>` : ''}
   </tr>`).join('')

@@ -90,3 +90,38 @@ describe('dues domain', () => {
     expect(decodeURIComponent(url ?? '')).toContain('masih tercatat belum lunas')
   })
 })
+
+describe('January 2027 cutover', () => {
+  const jan = '2027-01-01'
+  const feb = '2027-02-01'
+  const approved = {...snapshot, combinedExemptIds:['d12'], rates:[...snapshot.rates,{id:'jan',period:jan,categoryId:'cash',amount:51000}]}
+  it('preserves old history and leaves pending periods unbilled', () => {
+    expect(buildDuesRows(approved,cash,'2026-12-01',feb)).toEqual(buildDuesRows(snapshot,cash,'2026-12-01',feb))
+    expect(buildDuesRows(snapshot,cash,jan,feb)[0]).toMatchObject({restriction:'Menunggu rapat',arrearsAmount:0})
+    expect(buildDuesRows(approved,waste,jan)).toEqual([])
+    expect(buildPaymentPeriodOptions(snapshot,cash,'d1','2026-12-01').some(p=>p.period>=jan)).toBe(false)
+    expect(buildPaymentPeriodOptions(snapshot,cash,'d1',jan)).toEqual([])
+  })
+  it('starts with zero carried debt and excludes exempt houses from arrears and payment', () => {
+    expect(buildDuesRows(approved,cash,jan,jan)[0].arrearsAmount).toBe(0)
+    const rows = buildDuesRows(approved,cash,feb,feb)
+    expect(rows[0]).toMatchObject({arrearsAmount:51000,arrearsMonths:1})
+    expect(rows[1]).toMatchObject({restriction:'Bebas iuran',arrearsAmount:0,expectedAmount:0})
+    expect(summarizeDues(rows,cash)).toMatchObject({eligibleHouses:1,unpaidHouses:1})
+    expect(buildPaymentPeriodOptions(approved,cash,'d12',jan)).toEqual([])
+  })
+  it('counts prepaid waste once alongside cash without editing the original rows', () => {
+    const prepaid = {...snapshot.payments[0],period:jan,amount:30000}
+    const payments = [prepaid,{...prepaid,id:'waste-paid',categoryId:'waste',amount:25000}]
+    const rows = buildDuesRows({...snapshot,payments},cash,jan,jan)
+    expect(summarizeDues(rows,cash).recordedAmount).toBe(55000)
+    expect(rows[0].payment?.amount).toBe(30000)
+    expect(rows[0].restriction).toBe('Menunggu rapat')
+  })
+  it('retains the amount of an advance and never bills the same period again', () => {
+    const data = {...approved,payments:[{...snapshot.payments[0],period:jan}]}
+    expect(buildDuesRows(data,cash,feb,feb)[0].arrearsAmount).toBe(0)
+    expect(buildPaymentPeriodOptions(data,cash,'d1',jan)[0].isPaid).toBe(true)
+    expect(buildDuesRows(data,cash,jan,feb)[0].payment?.amount).toBe(snapshot.payments[0].amount)
+  })
+})

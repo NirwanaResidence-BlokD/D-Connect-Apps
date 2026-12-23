@@ -17,8 +17,16 @@ const currencyFormatter = new Intl.NumberFormat('id-ID', {
   maximumFractionDigits: 0,
 })
 
+export const combinedFrom = '2027-01-01'
+
+export function restrictionFor(data: DuesSnapshot, houseId: string, period: string) {
+  if (period < combinedFrom) return undefined
+  if (!data.combinedExemptIds) return 'Menunggu rapat'
+  return data.combinedExemptIds.includes(houseId) ? 'Bebas iuran' : undefined
+}
+
 export function currentPeriod(date = new Date()) {
-  return format(startOfMonth(date), 'yyyy-MM-dd')
+  return new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit'}).format(date) + '-01'
 }
 
 export function formatCurrency(value: number) {
@@ -74,7 +82,8 @@ export function buildDuesRows(
   period: string,
   asOfPeriod = currentPeriod(),
 ) {
-  if (period < category.activeFrom) return []
+  const combined = period >= combinedFrom
+  if (period < category.activeFrom || (combined && category.type === 'waste')) return []
 
   const payments = new Map(
     snapshot.payments.map((payment) => [
@@ -82,22 +91,27 @@ export function buildDuesRows(
       payment,
     ]),
   )
-  const arrearsThrough = period < asOfPeriod ? period : asOfPeriod
+  const waste = combined ? snapshot.categories.find(c=>c.type==='waste') : undefined
+  const through = combined ? format(addMonths(parseISO(asOfPeriod), -1), 'yyyy-MM-dd') : asOfPeriod
+  const arrearsThrough = period < through ? period : through
   const obligationPeriods = category.type === 'monthly_cash' && arrearsThrough >= category.activeFrom
-    ? enumeratePeriods(category.activeFrom, arrearsThrough)
+    ? enumeratePeriods(combined && category.activeFrom < combinedFrom ? combinedFrom : category.activeFrom, arrearsThrough)
     : []
 
   return snapshot.houses
     .filter((house) => isHouseEligible(house, category))
     .map<DuesHouseRow>((house) => {
       const payment = payments.get(paymentKey(house.id, category.id, period)) ?? null
-      const missingPeriods = obligationPeriods.filter(
+      const restriction = restrictionFor(snapshot, house.id, period)
+      const missingPeriods = restriction ? [] : obligationPeriods.filter(
         (obligationPeriod) => !payments.has(paymentKey(house.id, category.id, obligationPeriod)),
       )
 
       return {
         house,
-        expectedAmount: getApplicableRate(category, snapshot.rates, period),
+        restriction,
+        wasteAdvance: waste ? payments.get(paymentKey(house.id,waste.id,period))?.amount : undefined,
+        expectedAmount: restriction ? 0 : getApplicableRate(category, snapshot.rates, period),
         payment,
         arrearsMonths: missingPeriods.length,
         arrearsAmount: missingPeriods.reduce(
@@ -113,13 +127,18 @@ export function buildDuesRows(
     ))
 }
 
+export function rowAmount(row: DuesHouseRow) {
+  return (row.payment?.amount ?? row.expectedAmount) + (row.wasteAdvance ?? 0)
+}
+
 export function summarizeDues(rows: DuesHouseRow[], category: DuesCategory): DuesSummary {
-  const paidRows = rows.filter((row) => row.payment)
+  const eligible = rows.filter(row => !row.restriction)
+  const paidRows = eligible.filter((row) => row.payment)
   return {
-    eligibleHouses: rows.length,
+    eligibleHouses: eligible.length,
     paidHouses: paidRows.length,
-    unpaidHouses: category.type === 'monthly_cash' ? rows.length - paidRows.length : 0,
-    recordedAmount: paidRows.reduce((total, row) => total + (row.payment?.amount ?? 0), 0),
+    unpaidHouses: category.type === 'monthly_cash' ? eligible.length - paidRows.length : 0,
+    recordedAmount: rows.reduce((total, row) => total + (row.payment?.amount ?? 0) + (row.wasteAdvance ?? 0), 0),
     arrearsAmount: category.type === 'monthly_cash'
       ? rows.reduce((total, row) => total + row.arrearsAmount, 0)
       : 0,
@@ -142,7 +161,10 @@ export function buildPaymentPeriodOptions(
       .map((payment) => payment.period),
   )
 
-  return enumeratePeriods(from, windowEnd).map((period) => ({
+  return enumeratePeriods(from, windowEnd)
+    .filter(period => (period >= combinedFrom) === (selectedPeriod >= combinedFrom))
+    .filter(period => period < combinedFrom || (category.type === 'monthly_cash' && !restrictionFor(snapshot, houseId, period)))
+    .map((period) => ({
     period,
     label: formatPeriod(period),
     amount: getApplicableRate(category, snapshot.rates, period),
