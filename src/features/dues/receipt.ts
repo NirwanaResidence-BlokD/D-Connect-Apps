@@ -15,9 +15,10 @@ export function cashReceipt(data: DuesSnapshot, payment: DuesPayment) {
   const method = payment.paymentMethod === 'transfer' ? 'Transfer' : 'Tunai'
   const message = [
     '*Bukti pembayaran kas • Blok D*',
-    'Pembayaran rumah '+house.houseNumber+' untuk '+period+' telah diterima oleh pengurus Blok D.',
+    'Rumah '+house.houseNumber+' · '+period,
     'Status: LUNAS', 'Jumlah: '+amount, 'Metode: '+method, 'Tanggal: '+paid,
-    'No. bukti: '+ref, 'Terima kasih sudah membayar iuran kas warga Blok D.',
+    'No. bukti: '+ref, '', 'Terima kasih sudah membayar iuran kas warga Blok D.',
+    'Pembayaran Anda telah diterima oleh pengurus.',
   ].join('\n')
   return { id: payment.id, house: house.houseNumber, ref, period, amount, paid, method, to, message }
 }

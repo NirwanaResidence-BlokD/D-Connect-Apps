@@ -67,7 +67,7 @@ export function Invoice({item, onClose, demo=false}: {item:Receipt; onClose:()=>
         </header>
         <div className="kas-hero"><span><CheckCircle2 size={16}/> Lunas</span>
           <h1>Bukti pembayaran kas</h1>
-          <p>Terima kasih sudah membayar iuran kas warga Blok D.<br/>Pembayaran Anda telah diterima oleh pengurus Blok D.</p>
+          <p>Terima kasih sudah membayar iuran kas warga Blok D.<br/>Pembayaran Anda telah diterima oleh pengurus.</p>
         </div>
         <dl>
           <div><dt>Rumah</dt><dd>{item.house}</dd></div>

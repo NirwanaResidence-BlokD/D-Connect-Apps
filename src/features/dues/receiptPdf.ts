@@ -30,7 +30,7 @@ export async function receiptPdf(item: Receipt, png: ArrayBuffer, demo: boolean)
   text('LUNAS',54,455,10,true,green)
   text('Bukti pembayaran kas',40,410,25,true)
   text('Terima kasih sudah membayar iuran kas warga Blok D.',40,385,12,false,muted)
-  text('Pembayaran Anda telah diterima oleh pengurus Blok D.',40,367,12,false,muted)
+  text('Pembayaran Anda telah diterima oleh pengurus.',40,367,12,false,muted)
   for(const [x,label,value] of [[40,'Rumah',item.house],[187,'Tanggal pembayaran',item.paid],[455,'Metode',item.method]] as const){
     text(label,x,323,10,false,muted)
     text(value,x,304,12,true)
