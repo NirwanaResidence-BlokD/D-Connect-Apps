@@ -158,7 +158,7 @@
 .dues-summary-icon--orange { background: var(--orange-100); color: var(--orange-600); }
 .dues-summary-grid article div { display: grid; min-width: 0; }
 .dues-summary-grid small { color: var(--muted); font-size: 0.56rem; font-weight: 750; }
-.dues-summary-grid strong { overflow: hidden; margin: 0.15rem 0; color: var(--green-950); font-size: 1.08rem; text-overflow: ellipsis; white-space: nowrap; }
+.dues-summary-grid strong { overflow-wrap: anywhere; margin: 0.15rem 0; color: var(--green-950); font-size: 1.08rem; }
 .dues-summary-grid article div > span { color: #85938e; font-size: 0.53rem; }
 
 .dues-arrears-panel {
@@ -388,7 +388,7 @@
 @keyframes dues-skeleton-wave { to { background-position-x: -220%; } }
 @keyframes dues-fade-in { from { opacity: 0; } }
 
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .dues-summary-grid { grid-template-columns: 1fr 1fr; }
   .dues-arrears-panel { grid-template-columns: 1fr; }
 }

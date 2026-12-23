@@ -1292,9 +1292,12 @@ h3 {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Dashboard */
+/* Clip horizontal overflow without making body the sticky scroll container. */
+body:has(.dashboard-shell) { overflow-x: clip; }
+.dashboard-sidebar > .dashboard-nav { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .dashboard-shell { --sidebar-width: 272px; display: grid; min-height: 100vh; grid-template-columns: var(--sidebar-width) 1fr; background: #f3f6f2; transition: grid-template-columns 0.2s ease; }
 .dashboard-shell--collapsed { --sidebar-width: 82px; }
-.dashboard-sidebar { position: sticky; top: 0; z-index: 30; display: flex; height: 100vh; flex-direction: column; overflow-y: auto; border-right: 1px solid #dbe4dc; background: #fff; }
+.dashboard-sidebar { position: sticky; top: 0; z-index: 30; display: flex; height: 100vh; height: 100dvh; align-self: start; flex-direction: column; overflow-y: auto; border-right: 1px solid #dbe4dc; background: #fff; }
 .dashboard-sidebar__brand { display: flex; min-height: 82px; align-items: center; justify-content: space-between; padding: 0.8rem 1rem; border-bottom: 1px solid #edf1ed; }
 .dashboard-sidebar__collapse { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 0.65rem; background: white; color: var(--muted); }
 .dashboard-shell--collapsed .dashboard-sidebar__collapse svg { transform: rotate(180deg); }
